@@ -29,10 +29,21 @@ _MASKS = [
 ]
 _MASK_RE = re.compile("|".join(f"(?:{m})" for m in _MASKS))
 _WS_RE = re.compile(r"\s+")
+# Drain compares words, not meaning. Messages that differ in one of these words say
+# different things and must never share a template.
+_MEANING_RE = re.compile(
+    r"\b(uncorrectable|correctable|corrected|failed|successful(?:ly)?|normally|abnormally|enabled?|disabled?|"
+    r"started|restarted|stopped|spawned|destroyed|spawning|deleting|paused|resumed)\b", re.I)
 
 
 def normalise(message: str) -> str:
     return _WS_RE.sub(" ", message).strip()
+
+
+def meaning(message: str) -> str:
+    """Marker token for the meaning-changing words in a message, or an empty string."""
+    words = sorted({w.lower() for w in _MEANING_RE.findall(message)})
+    return "@" + "+".join(words) + " " if words else ""
 
 
 def mask(message: str) -> str:
@@ -57,12 +68,13 @@ class TemplateExtractor:
         key = mask(message)
         tid = self._cache.get(key)
         if tid is None:
-            tid = self._miner.add_log_message(key)["cluster_id"]
+            # As first word, the marker sends each meaning down its own branch of Drain's tree.
+            tid = self._miner.add_log_message(meaning(key) + key)["cluster_id"]
             self._cache[key] = tid
         return tid
 
     def texts(self) -> dict[int, str]:
-        out = {c.cluster_id: c.get_template() for c in self._miner.drain.clusters}
+        out = {c.cluster_id: re.sub(r"^@\S+ ", "", c.get_template()) for c in self._miner.drain.clusters}
         out[0] = EMPTY_TEMPLATE
         return out
 

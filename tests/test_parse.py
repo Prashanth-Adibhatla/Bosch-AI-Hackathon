@@ -85,3 +85,9 @@ def test_agent_end_to_end(dataset, tmp_path):
     assert ev.ts.is_monotonic_increasing and ev.event_id.is_unique
     assert not {"label", "is_alert", "alert_type"} & set(ev.columns)
     assert not any("label" in str(v).lower() for v in out.values())
+
+
+def test_correctable_and_uncorrectable_do_not_merge():
+    t = TemplateExtractor(sim_th=0.75)
+    ids = {t.add(f"capture first EDRAM {w} error address..0") for w in ("correctable", "uncorrectable", "parity")}
+    assert len(ids) == 3 and not any(x.startswith("@") for x in t.texts().values())

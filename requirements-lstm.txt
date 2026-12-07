@@ -1,0 +1,2 @@
+# System A (GPU): LSTM training. Install after requirements.txt.
+torch>=2.3

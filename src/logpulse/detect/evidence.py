@@ -6,9 +6,10 @@ import pandas as pd
 
 from logpulse.features.windows import Windows
 
+from .new_template import prior_windows
 from .noise_filter import DETECTORS, Config, incidents
 
-EVENT_COLUMNS = ["event_id", "ts", "source_file", "line_no", "node", "node_group", "level", "template_id", "template", "message"]
+EVENT_COLUMNS = ["event_id", "ts", "source_file", "line_no", "node", "node_group", "level", "is_error", "template_id", "template", "message"]
 
 
 def line(e) -> dict:
@@ -19,7 +20,7 @@ def line(e) -> dict:
 def window_packs(win: Windows, det: dict, real: np.ndarray, events: pd.DataFrame, cfg: Config) -> list[dict]:
     """`events` must be in time order and contain EVENT_COLUMNS."""
     tc, hist = win.template_counts, round(cfg.history_days * 24 * 60 / win.minutes)
-    tw = tc.w.to_numpy()
+    tw, prior = tc.w.to_numpy(), prior_windows(win)
     packs = []
     for k, (i, j) in enumerate(incidents(real.any(1), cfg.merge_gap_min // win.minutes), 1):
         span = real[i:j + 1]
@@ -27,8 +28,11 @@ def window_packs(win: Windows, det: dict, real: np.ndarray, events: pd.DataFrame
         first_w = {g: i + int(np.argmax(span[:, g])) for g in gs}
         order = sorted(gs, key=lambda g: (first_w[g], -det["z_err"][first_w[g], g]))
 
-        now = tc.iloc[np.searchsorted(tw, i):np.searchsorted(tw, j, side="right")]
-        now = now[now.g.isin(gs)].groupby("t").n.sum()
+        a, b = np.searchsorted(tw, i), np.searchsorted(tw, j, side="right")
+        now, seen_before = tc.iloc[a:b], prior[a:b]
+        mine = now.g.isin(gs).to_numpy()
+        rare = [win.templates[t] for t in dict.fromkeys(now.t[mine & (seen_before > 0) & (seen_before <= cfg.rare_max)])]
+        now = now[mine].groupby("t").n.sum()
         lo = max(0, i - hist)
         past = tc.iloc[np.searchsorted(tw, lo):np.searchsorted(tw, i)]
         past = past[past.g.isin(gs)].groupby("t").n.sum()
@@ -39,7 +43,10 @@ def window_packs(win: Windows, det: dict, real: np.ndarray, events: pd.DataFrame
         ev = events.iloc[a:b]
         ev = ev[ev.node_group.isin([win.groups[g] for g in gs])]
         firsts = ev.drop_duplicates("template_id").set_index(ev.drop_duplicates("template_id").template_id.astype(str))
-        top = [win.templates[t] for t in surprise.index[:5]]
+        ranked = [win.templates[t] for t in surprise.index]
+        top = ranked[:5]
+        is_err = set(ev[ev.is_error].template_id.astype(str))
+        errors = [t for t in ranked if t in is_err]
         before = set(tc.t.to_numpy()[:np.searchsorted(tw, i)])
         new = [win.templates[t] for t in now.index if t not in before]
         packs.append({
@@ -54,8 +61,9 @@ def window_packs(win: Windows, det: dict, real: np.ndarray, events: pd.DataFrame
             "error_lines": int(win.errors[i:j + 1][:, gs].sum()),
             "top_templates": [{"template_id": t, "template": str(firsts.loc[t, "template"]), "count": int(now.iloc[now.index.get_loc(win.templates.index(t))]),
                                "expected": round(float(expected[win.templates.index(t)]), 2)} for t in top if t in firsts.index],
-            "new_templates": new,
-            "sample_lines": [line(firsts.loc[t]) for t in dict.fromkeys(top[:3] + new[:3]) if t in firsts.index],
+            "new_templates": new, "rare_templates": [t for t in rare if t not in new],
+            # What triggered the alarm comes first: new, rare and error-level messages, then the biggest increases.
+            "sample_lines": [line(firsts.loc[t]) for t in dict.fromkeys(new[:3] + rare[:2] + errors[:2] + top[:3]) if t in firsts.index],
         })
     return packs
 

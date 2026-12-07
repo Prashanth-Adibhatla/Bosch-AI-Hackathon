@@ -8,3 +8,7 @@ data/raw/
 data/processed/
 data/untitled folder/
 CLAUDE.md
+data/scores/
+data/vectordb/
+models/
+data/to_share/
