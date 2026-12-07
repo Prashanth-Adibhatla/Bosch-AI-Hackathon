@@ -1,0 +1,13 @@
+# Phase 1: parsing
+pandas>=2.2
+pyarrow>=15
+drain3>=0.9.11
+pytest>=8
+# Phase 2: detection
+scikit-learn>=1.4
+shap>=0.45
+# Phase 3: agents + dashboard
+networkx>=3.2
+langgraph>=0.2
+streamlit>=1.35
+plotly>=5.20
