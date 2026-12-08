@@ -6,10 +6,12 @@ import pytest
 from logpulse.advise.checks import verify
 from logpulse.advise.risk import assess
 from logpulse.detect.deeplog import PAD, UNK, prepare, window_scores
+from logpulse.detect.fusion import fuse, level, tail
 from logpulse.detect.semantic import template_novelty
 from logpulse.eval.outcomes import outcome
 from logpulse.features import windows
 from logpulse.features.scores import load_scores, save_scores
+from logpulse.parse.known import TemplateIndex
 
 T0 = pd.Timestamp("2005-06-03", tz="UTC")
 
@@ -63,10 +65,31 @@ def test_risk_counts_neighbours():
 
 
 def test_skeptic_drops_unsupported_claims():
-    ev = {"M1": '{"first_component": "R02-M1", "error_lines": 1200, "p": 0.73}', "N1": "Check the link cards."}
+    ev = {"E1": {"tool": "detect_anomalies", "asked": {}, "result": {"component": "R02-M1", "errors": 1200, "p": 0.73, "cpu": 81.64, "at": "2026-12-08 16:40:11", "host": "web-01"}},
+          "E2": {"tool": "suggest_actions", "asked": {}, "result": {"action": "Check the link cards."}}}
     c = lambda text, *ids, kind="what_happened": {"kind": kind, "text": text, "citations": list(ids)}
-    good = [c("R02-M1 logged 1,200 errors (73%).", "M1"), c("Check the link cards (N1).", "N1", kind="next_step")]
-    bad = [c("R02-M1 logged 1,300 errors.", "M1"), c("R03-M1 failed.", "M1"), c("R02-M0 failed.", "M1"), c("It failed.", "L7"), c("It failed."),
-           c("Replace the rack.", "M1", kind="next_step")]
-    kept, dropped = verify(good + bad, ev)
+    good = [c("R02-M1 logged 1,200 errors (73%).", "E1"), c("CPU was 81.6 at 16:40 on web-01.", "E1"), c("Check the link cards (E2).", "E2", kind="next_step")]
+    bad = [c("R02-M1 logged 1,300 errors.", "E1"), c("R03-M1 failed.", "E1"), c("R02-M0 failed.", "E1"), c("It failed.", "E7"), c("It failed."),
+           c("CPU was 91.6.", "E1"), c("It began at 16:41.", "E1"), c("web-02 failed.", "E1"), c("db-main failed.", "E1"), c("Replace the rack.", "E1", kind="next_step"),
+           c("R02-M1 warned early.", "E1", kind="early_warning")]
+    kept, dropped = verify(good + bad, ev, {"web-01", "web-02", "db-main"})
     assert kept == good and len(dropped) == len(bad)
+    ev["E3"] = {"tool": "find_similar_incidents", "asked": {}, "result": {"match": "weak: only resemble it"}}
+    kept, dropped = verify([c("This happened before.", "E3"), c("Earlier incidents are only weak matches.", "E3")], ev)
+    assert len(kept) == len(dropped) == 1
+
+
+def test_fusion_one_strong_signal_is_enough_and_agreement_adds():
+    S = np.array([[0, 0, 0, 0], [1, 0, 0, 0], [0.5, 0, 0, 0], [0.5, 1, 0, 0]])
+    f = fuse(S, [0.9, 0.5, 0.5, 0.5])
+    assert np.allclose(f, [0, 0.9, 0.45, 0.725])
+    assert np.allclose(tail(np.array([0.5, 0.95, 0.975, 1.0])), [0, 0, 0.5, 1])
+    assert [level(x, {"suspicious": 0.4, "critical": 0.9}) for x in (0.1, 0.45, 0.95)] == ["Normal", "Suspicious", "Critical"]
+
+
+def test_uploaded_messages_match_known_templates_but_new_ones_stay_new():
+    index = TemplateIndex({"E1": "<*>", "E2": "fan <*> failed", "E3": "<*> <*> <*> <*>"}, {"fan <*> failed": "E2"})
+    new = {}
+    assert index.find("fan 7 failed", new) == "E2" and index.find("fan A7 failed", new) == "E2"
+    assert index.find("coolant pump speed dropping", new) == "N1" == index.find("coolant pump speed dropping", new)
+    assert index.find("fan 7 and pump 3 failed", new) == "N2"

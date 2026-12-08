@@ -12,6 +12,7 @@ import pandas as pd
 
 from logpulse.detect.duration import slow_operations
 from logpulse.detect.evidence import EVENT_COLUMNS, slow_packs, window_packs
+from logpulse.detect.iforest import add_to_packs
 from logpulse.detect.noise_filter import DETECTORS, Config, detect, real_flags
 from logpulse.features import windows
 
@@ -32,6 +33,11 @@ def detective_node(state: dict) -> dict:
     real = real_flags(win, det, cfg)
     packs = window_packs(win, det, real, ev, cfg)
     raw = int(np.logical_or.reduce([det[d] for d in DETECTORS]).sum())
+    if dataset == "bgl" and win.n > 90 * 24 * 60 // win.minutes:     # the forest needs the 30 + 60 day history
+        add_to_packs(packs, win)
+        text = ev.drop_duplicates("template_id").set_index("template_id").template.astype(str).to_dict()
+        for f in (f for p in packs for f in p["shap_top_features"]):
+            f["message"] = text.get(f["feature"], f["feature"].replace("_", " "))
     if dataset == "openstack":
         slow = slow_packs(slow_operations(ev, "operation", "operation_s"), "operation_s", "operation")
         raw += sum(len(p["slow"]) for p in slow)

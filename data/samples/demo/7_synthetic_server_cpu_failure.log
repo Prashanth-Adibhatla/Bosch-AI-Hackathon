@@ -1,0 +1,833 @@
+2026-12-07 09:00:00 INFO [web-01] health cpu=44.1% memory=57.4% response_time=130ms
+2026-12-07 09:00:06 INFO [web-02] health cpu=47.5% memory=59.8% response_time=118ms
+2026-12-07 09:00:12 INFO [db-01] health cpu=37.8% memory=70.0% response_time=121ms
+2026-12-07 09:00:36 INFO [web-02] order 62053 completed
+2026-12-07 09:00:42 INFO [web-02] order 11985 completed
+2026-12-07 09:00:42 INFO [web-01] order 40398 completed
+2026-12-07 09:01:00 INFO [web-01] health cpu=45.1% memory=57.8% response_time=119ms
+2026-12-07 09:01:06 INFO [web-02] health cpu=46.1% memory=60.0% response_time=109ms
+2026-12-07 09:01:12 INFO [db-01] health cpu=35.4% memory=69.5% response_time=126ms
+2026-12-07 09:01:33 INFO [web-02] order 27583 completed
+2026-12-07 09:01:52 INFO [web-01] order 14703 completed
+2026-12-07 09:01:53 INFO [web-02] order 65959 completed
+2026-12-07 09:02:00 INFO [web-01] health cpu=44.7% memory=58.6% response_time=124ms
+2026-12-07 09:02:06 INFO [web-02] health cpu=45.7% memory=59.6% response_time=115ms
+2026-12-07 09:02:12 INFO [db-01] health cpu=33.5% memory=69.5% response_time=120ms
+2026-12-07 09:02:27 INFO [web-02] order 99388 completed
+2026-12-07 09:02:53 INFO [web-01] order 46658 completed
+2026-12-07 09:02:56 INFO [web-01] order 52780 completed
+2026-12-07 09:03:00 INFO [web-01] health cpu=45.6% memory=57.7% response_time=137ms
+2026-12-07 09:03:06 INFO [web-02] health cpu=43.8% memory=60.3% response_time=115ms
+2026-12-07 09:03:12 INFO [db-01] health cpu=37.7% memory=69.8% response_time=114ms
+2026-12-07 09:03:36 INFO [web-02] order 21602 completed
+2026-12-07 09:04:00 INFO [web-01] health cpu=43.7% memory=58.1% response_time=122ms
+2026-12-07 09:04:06 INFO [web-02] health cpu=45.8% memory=60.3% response_time=113ms
+2026-12-07 09:04:12 INFO [db-01] health cpu=36.5% memory=70.0% response_time=127ms
+2026-12-07 09:04:18 INFO [web-01] order 88612 completed
+2026-12-07 09:04:27 INFO [web-01] order 50589 completed
+2026-12-07 09:04:30 INFO [web-02] order 76246 completed
+2026-12-07 09:05:00 INFO [web-01] health cpu=42.5% memory=57.7% response_time=101ms
+2026-12-07 09:05:06 INFO [web-02] health cpu=47.2% memory=59.9% response_time=119ms
+2026-12-07 09:05:12 INFO [db-01] health cpu=37.3% memory=69.9% response_time=127ms
+2026-12-07 09:05:35 INFO [web-02] order 94395 completed
+2026-12-07 09:05:55 INFO [web-02] order 59381 completed
+2026-12-07 09:06:00 INFO [web-01] health cpu=45.5% memory=59.3% response_time=111ms
+2026-12-07 09:06:06 INFO [web-02] health cpu=48.4% memory=59.6% response_time=122ms
+2026-12-07 09:06:12 INFO [db-01] health cpu=33.4% memory=70.6% response_time=111ms
+2026-12-07 09:06:38 INFO [web-02] order 11501 completed
+2026-12-07 09:06:48 INFO [web-02] order 12628 completed
+2026-12-07 09:07:00 INFO [web-01] health cpu=43.4% memory=58.6% response_time=112ms
+2026-12-07 09:07:06 INFO [web-02] health cpu=47.4% memory=59.7% response_time=128ms
+2026-12-07 09:07:12 INFO [db-01] health cpu=36.2% memory=69.6% response_time=130ms
+2026-12-07 09:07:20 INFO [web-01] order 58387 completed
+2026-12-07 09:07:46 INFO [web-01] order 87250 completed
+2026-12-07 09:08:00 INFO [web-01] health cpu=44.0% memory=57.6% response_time=129ms
+2026-12-07 09:08:06 INFO [web-02] health cpu=45.3% memory=60.4% response_time=115ms
+2026-12-07 09:08:12 INFO [db-01] health cpu=33.6% memory=69.8% response_time=128ms
+2026-12-07 09:08:55 INFO [web-01] order 50634 completed
+2026-12-07 09:09:00 INFO [web-01] health cpu=45.4% memory=58.0% response_time=108ms
+2026-12-07 09:09:06 INFO [web-02] health cpu=45.8% memory=59.6% response_time=127ms
+2026-12-07 09:09:12 INFO [db-01] health cpu=33.0% memory=70.5% response_time=129ms
+2026-12-07 09:09:44 INFO [web-01] order 67465 completed
+2026-12-07 09:09:49 INFO [web-01] order 20478 completed
+2026-12-07 09:10:00 INFO [web-01] health cpu=42.9% memory=58.5% response_time=130ms
+2026-12-07 09:10:06 INFO [web-02] health cpu=44.9% memory=60.3% response_time=121ms
+2026-12-07 09:10:12 INFO [db-01] health cpu=34.0% memory=70.4% response_time=119ms
+2026-12-07 09:10:51 INFO [web-02] order 94140 completed
+2026-12-07 09:11:00 INFO [web-01] health cpu=41.3% memory=58.4% response_time=130ms
+2026-12-07 09:11:06 INFO [web-02] health cpu=44.7% memory=58.8% response_time=116ms
+2026-12-07 09:11:12 INFO [db-01] health cpu=34.7% memory=70.2% response_time=109ms
+2026-12-07 09:11:34 INFO [web-02] order 14658 completed
+2026-12-07 09:11:53 INFO [web-01] order 36158 completed
+2026-12-07 09:12:00 INFO [web-01] health cpu=47.6% memory=59.3% response_time=121ms
+2026-12-07 09:12:06 INFO [web-02] health cpu=43.0% memory=60.6% response_time=102ms
+2026-12-07 09:12:12 INFO [db-01] health cpu=36.0% memory=70.0% response_time=118ms
+2026-12-07 09:12:31 INFO [web-01] order 18921 completed
+2026-12-07 09:12:47 INFO [web-02] order 81284 completed
+2026-12-07 09:12:51 INFO [web-02] order 25728 completed
+2026-12-07 09:13:00 INFO [web-01] health cpu=41.1% memory=57.8% response_time=121ms
+2026-12-07 09:13:06 INFO [web-02] health cpu=47.9% memory=61.1% response_time=113ms
+2026-12-07 09:13:12 INFO [db-01] health cpu=33.5% memory=69.5% response_time=128ms
+2026-12-07 09:13:36 INFO [web-01] order 32520 completed
+2026-12-07 09:14:00 INFO [web-01] health cpu=42.9% memory=58.7% response_time=120ms
+2026-12-07 09:14:06 INFO [web-02] health cpu=46.2% memory=60.4% response_time=137ms
+2026-12-07 09:14:12 INFO [db-01] health cpu=35.6% memory=70.7% response_time=123ms
+2026-12-07 09:14:31 INFO [web-01] order 26019 completed
+2026-12-07 09:15:00 INFO [web-01] health cpu=43.7% memory=57.8% response_time=106ms
+2026-12-07 09:15:06 INFO [web-02] health cpu=47.3% memory=61.0% response_time=132ms
+2026-12-07 09:15:12 INFO [db-01] health cpu=33.7% memory=69.9% response_time=120ms
+2026-12-07 09:15:40 INFO [web-02] order 16544 completed
+2026-12-07 09:15:42 INFO [web-02] order 16681 completed
+2026-12-07 09:15:47 INFO [web-01] order 45204 completed
+2026-12-07 09:16:00 INFO [web-01] health cpu=41.4% memory=58.2% response_time=122ms
+2026-12-07 09:16:06 INFO [web-02] health cpu=46.0% memory=60.2% response_time=123ms
+2026-12-07 09:16:12 INFO [db-01] health cpu=38.7% memory=70.2% response_time=129ms
+2026-12-07 09:16:20 INFO [web-02] order 94792 completed
+2026-12-07 09:16:33 INFO [web-02] order 57295 completed
+2026-12-07 09:16:37 INFO [web-01] order 51232 completed
+2026-12-07 09:17:00 INFO [web-01] health cpu=43.5% memory=59.8% response_time=118ms
+2026-12-07 09:17:06 INFO [web-02] health cpu=45.3% memory=61.0% response_time=122ms
+2026-12-07 09:17:12 INFO [db-01] health cpu=35.1% memory=69.3% response_time=123ms
+2026-12-07 09:17:32 INFO [web-02] order 93450 completed
+2026-12-07 09:18:00 INFO [web-01] health cpu=44.7% memory=57.5% response_time=109ms
+2026-12-07 09:18:06 INFO [web-02] health cpu=46.6% memory=60.0% response_time=108ms
+2026-12-07 09:18:12 INFO [db-01] health cpu=33.0% memory=69.6% response_time=126ms
+2026-12-07 09:18:26 INFO [web-01] order 13682 completed
+2026-12-07 09:18:28 INFO [web-01] order 65690 completed
+2026-12-07 09:18:54 INFO [web-02] order 83279 completed
+2026-12-07 09:19:00 INFO [web-01] health cpu=44.3% memory=57.5% response_time=122ms
+2026-12-07 09:19:06 INFO [web-02] health cpu=45.3% memory=60.3% response_time=121ms
+2026-12-07 09:19:12 INFO [db-01] health cpu=33.0% memory=69.3% response_time=131ms
+2026-12-07 09:19:22 INFO [web-02] order 83904 completed
+2026-12-07 09:19:23 INFO [web-02] order 15808 completed
+2026-12-07 09:19:38 INFO [web-01] order 72068 completed
+2026-12-07 09:20:00 INFO [web-01] health cpu=42.1% memory=57.7% response_time=118ms
+2026-12-07 09:20:06 INFO [web-02] health cpu=44.8% memory=59.5% response_time=123ms
+2026-12-07 09:20:12 INFO [db-01] health cpu=35.2% memory=70.5% response_time=119ms
+2026-12-07 09:20:19 INFO [web-01] order 23991 completed
+2026-12-07 09:20:39 INFO [web-01] order 82524 completed
+2026-12-07 09:20:55 INFO [web-02] order 21637 completed
+2026-12-07 09:21:00 INFO [web-01] health cpu=45.1% memory=58.2% response_time=127ms
+2026-12-07 09:21:06 INFO [web-02] health cpu=43.4% memory=60.0% response_time=114ms
+2026-12-07 09:21:12 INFO [db-01] health cpu=35.9% memory=70.8% response_time=120ms
+2026-12-07 09:21:27 INFO [web-02] order 55912 completed
+2026-12-07 09:21:39 INFO [web-01] order 59194 completed
+2026-12-07 09:22:00 INFO [web-01] health cpu=40.0% memory=57.2% response_time=120ms
+2026-12-07 09:22:06 INFO [web-02] health cpu=47.3% memory=60.8% response_time=127ms
+2026-12-07 09:22:12 INFO [db-01] health cpu=35.1% memory=69.3% response_time=108ms
+2026-12-07 09:22:21 INFO [web-02] order 77797 completed
+2026-12-07 09:22:33 INFO [web-01] order 31310 completed
+2026-12-07 09:22:55 INFO [web-01] order 27863 completed
+2026-12-07 09:23:00 INFO [web-01] health cpu=43.8% memory=58.4% response_time=119ms
+2026-12-07 09:23:06 INFO [web-02] health cpu=44.9% memory=60.1% response_time=116ms
+2026-12-07 09:23:12 INFO [db-01] health cpu=37.3% memory=69.9% response_time=126ms
+2026-12-07 09:23:29 INFO [web-02] order 72847 completed
+2026-12-07 09:23:49 INFO [web-01] order 32576 completed
+2026-12-07 09:23:51 INFO [web-02] order 38521 completed
+2026-12-07 09:24:00 INFO [web-01] health cpu=43.0% memory=56.8% response_time=117ms
+2026-12-07 09:24:06 INFO [web-02] health cpu=46.3% memory=60.5% response_time=109ms
+2026-12-07 09:24:12 INFO [db-01] health cpu=34.7% memory=68.9% response_time=115ms
+2026-12-07 09:24:36 INFO [web-01] order 40772 completed
+2026-12-07 09:24:39 INFO [web-02] order 19486 completed
+2026-12-07 09:24:51 INFO [web-02] order 16009 completed
+2026-12-07 09:25:00 INFO [web-01] health cpu=42.4% memory=57.2% response_time=112ms
+2026-12-07 09:25:06 INFO [web-02] health cpu=47.0% memory=60.0% response_time=122ms
+2026-12-07 09:25:12 INFO [db-01] health cpu=38.2% memory=69.7% response_time=121ms
+2026-12-07 09:25:24 INFO [web-01] order 51080 completed
+2026-12-07 09:25:25 INFO [web-01] order 21262 completed
+2026-12-07 09:25:45 INFO [web-01] order 43424 completed
+2026-12-07 09:26:00 INFO [web-01] health cpu=44.9% memory=58.1% response_time=124ms
+2026-12-07 09:26:06 INFO [web-02] health cpu=45.8% memory=60.3% response_time=108ms
+2026-12-07 09:26:12 INFO [db-01] health cpu=34.8% memory=69.7% response_time=122ms
+2026-12-07 09:26:26 INFO [web-02] order 61238 completed
+2026-12-07 09:27:00 INFO [web-01] health cpu=45.3% memory=58.4% response_time=125ms
+2026-12-07 09:27:06 INFO [web-02] health cpu=46.4% memory=59.4% response_time=118ms
+2026-12-07 09:27:12 INFO [db-01] health cpu=35.7% memory=69.9% response_time=114ms
+2026-12-07 09:27:43 INFO [web-02] order 24046 completed
+2026-12-07 09:27:48 INFO [web-02] order 48736 completed
+2026-12-07 09:27:54 INFO [web-02] order 98922 completed
+2026-12-07 09:28:00 INFO [web-01] health cpu=44.1% memory=57.7% response_time=100ms
+2026-12-07 09:28:06 INFO [web-02] health cpu=44.4% memory=60.5% response_time=127ms
+2026-12-07 09:28:12 INFO [db-01] health cpu=33.6% memory=69.7% response_time=130ms
+2026-12-07 09:28:43 INFO [web-01] order 33475 completed
+2026-12-07 09:29:00 INFO [web-01] health cpu=42.3% memory=59.0% response_time=108ms
+2026-12-07 09:29:06 INFO [web-02] health cpu=45.3% memory=58.7% response_time=121ms
+2026-12-07 09:29:12 INFO [db-01] health cpu=33.8% memory=69.3% response_time=113ms
+2026-12-07 09:29:36 INFO [web-01] order 18991 completed
+2026-12-07 09:29:39 INFO [web-01] order 69992 completed
+2026-12-07 09:30:00 INFO [web-01] health cpu=44.7% memory=57.3% response_time=123ms
+2026-12-07 09:30:06 INFO [web-02] health cpu=45.3% memory=60.2% response_time=117ms
+2026-12-07 09:30:12 INFO [db-01] health cpu=34.9% memory=70.4% response_time=123ms
+2026-12-07 09:30:27 INFO [web-02] order 53628 completed
+2026-12-07 09:30:54 INFO [web-02] order 80975 completed
+2026-12-07 09:31:00 INFO [web-01] health cpu=45.3% memory=57.8% response_time=121ms
+2026-12-07 09:31:06 INFO [web-02] health cpu=41.1% memory=60.5% response_time=120ms
+2026-12-07 09:31:12 INFO [db-01] health cpu=36.6% memory=69.3% response_time=116ms
+2026-12-07 09:31:22 INFO [web-01] order 84329 completed
+2026-12-07 09:31:34 INFO [web-02] order 26839 completed
+2026-12-07 09:31:41 INFO [web-01] order 62221 completed
+2026-12-07 09:32:00 INFO [web-01] health cpu=44.6% memory=58.2% response_time=110ms
+2026-12-07 09:32:06 INFO [web-02] health cpu=46.8% memory=59.6% response_time=125ms
+2026-12-07 09:32:12 INFO [db-01] health cpu=34.2% memory=69.4% response_time=135ms
+2026-12-07 09:32:30 INFO [web-02] order 93052 completed
+2026-12-07 09:32:37 INFO [web-02] order 97509 completed
+2026-12-07 09:33:00 INFO [web-01] health cpu=44.5% memory=58.1% response_time=109ms
+2026-12-07 09:33:06 INFO [web-02] health cpu=46.0% memory=60.1% response_time=119ms
+2026-12-07 09:33:12 INFO [db-01] health cpu=32.8% memory=70.0% response_time=110ms
+2026-12-07 09:33:25 INFO [web-01] order 14857 completed
+2026-12-07 09:33:49 INFO [web-02] order 24624 completed
+2026-12-07 09:34:00 INFO [web-01] health cpu=40.5% memory=58.3% response_time=112ms
+2026-12-07 09:34:06 INFO [web-02] health cpu=45.5% memory=59.2% response_time=123ms
+2026-12-07 09:34:12 INFO [db-01] health cpu=36.3% memory=70.0% response_time=122ms
+2026-12-07 09:34:18 INFO [web-02] order 52351 completed
+2026-12-07 09:34:21 INFO [web-01] order 20482 completed
+2026-12-07 09:34:30 INFO [web-02] order 27610 completed
+2026-12-07 09:35:00 INFO [web-01] health cpu=44.6% memory=57.5% response_time=120ms
+2026-12-07 09:35:06 INFO [web-02] health cpu=47.2% memory=60.4% response_time=103ms
+2026-12-07 09:35:12 INFO [db-01] health cpu=33.8% memory=69.3% response_time=120ms
+2026-12-07 09:35:48 INFO [web-02] order 20216 completed
+2026-12-07 09:36:00 INFO [web-01] health cpu=45.3% memory=57.5% response_time=110ms
+2026-12-07 09:36:06 INFO [web-02] health cpu=47.1% memory=60.5% response_time=134ms
+2026-12-07 09:36:12 INFO [db-01] health cpu=35.4% memory=70.7% response_time=129ms
+2026-12-07 09:36:33 INFO [web-01] order 69687 completed
+2026-12-07 09:36:51 INFO [web-02] order 79380 completed
+2026-12-07 09:36:53 INFO [web-02] order 58094 completed
+2026-12-07 09:37:00 INFO [web-01] health cpu=44.2% memory=58.5% response_time=115ms
+2026-12-07 09:37:06 INFO [web-02] health cpu=48.7% memory=60.0% response_time=117ms
+2026-12-07 09:37:12 INFO [db-01] health cpu=36.4% memory=69.4% response_time=126ms
+2026-12-07 09:37:26 INFO [web-01] order 86615 completed
+2026-12-07 09:38:00 INFO [web-01] health cpu=43.3% memory=58.3% response_time=123ms
+2026-12-07 09:38:06 INFO [web-02] health cpu=46.1% memory=60.6% response_time=125ms
+2026-12-07 09:38:12 INFO [db-01] health cpu=35.3% memory=69.4% response_time=121ms
+2026-12-07 09:38:19 INFO [web-02] order 13494 completed
+2026-12-07 09:38:45 INFO [web-01] order 62861 completed
+2026-12-07 09:38:53 INFO [web-01] order 41662 completed
+2026-12-07 09:39:00 INFO [web-01] health cpu=44.5% memory=58.4% response_time=128ms
+2026-12-07 09:39:06 INFO [web-02] health cpu=47.1% memory=59.8% response_time=130ms
+2026-12-07 09:39:12 INFO [db-01] health cpu=35.6% memory=70.3% response_time=132ms
+2026-12-07 09:39:37 INFO [web-02] order 13947 completed
+2026-12-07 09:39:56 INFO [web-02] order 49393 completed
+2026-12-07 09:40:00 INFO [web-01] health cpu=44.8% memory=57.9% response_time=110ms
+2026-12-07 09:40:06 INFO [web-02] health cpu=76.6% memory=58.6% response_time=343ms
+2026-12-07 09:40:12 INFO [db-01] health cpu=34.9% memory=70.3% response_time=120ms
+2026-12-07 09:40:37 INFO [web-02] order 17070 completed
+2026-12-07 09:41:00 INFO [web-01] health cpu=44.1% memory=58.7% response_time=124ms
+2026-12-07 09:41:06 INFO [web-02] health cpu=44.4% memory=60.0% response_time=135ms
+2026-12-07 09:41:12 INFO [db-01] health cpu=33.6% memory=70.1% response_time=113ms
+2026-12-07 09:41:19 INFO [web-02] order 89551 completed
+2026-12-07 09:41:42 INFO [web-02] order 21505 completed
+2026-12-07 09:41:54 INFO [web-01] order 64141 completed
+2026-12-07 09:42:00 INFO [web-01] health cpu=45.1% memory=57.5% response_time=125ms
+2026-12-07 09:42:06 INFO [web-02] health cpu=48.0% memory=59.8% response_time=124ms
+2026-12-07 09:42:12 INFO [db-01] health cpu=34.8% memory=70.4% response_time=107ms
+2026-12-07 09:42:32 INFO [web-02] order 67468 completed
+2026-12-07 09:43:00 INFO [web-01] health cpu=42.4% memory=59.0% response_time=122ms
+2026-12-07 09:43:06 INFO [web-02] health cpu=44.8% memory=60.5% response_time=121ms
+2026-12-07 09:43:12 INFO [db-01] health cpu=37.1% memory=69.4% response_time=110ms
+2026-12-07 09:43:24 INFO [web-01] order 71201 completed
+2026-12-07 09:43:55 INFO [web-01] order 30170 completed
+2026-12-07 09:44:00 INFO [web-01] health cpu=45.9% memory=57.7% response_time=127ms
+2026-12-07 09:44:06 INFO [web-02] health cpu=44.9% memory=59.4% response_time=108ms
+2026-12-07 09:44:12 INFO [db-01] health cpu=36.9% memory=70.6% response_time=124ms
+2026-12-07 09:44:20 INFO [web-02] order 23762 completed
+2026-12-07 09:44:31 INFO [web-02] order 24435 completed
+2026-12-07 09:44:43 INFO [web-02] order 10218 completed
+2026-12-07 09:45:00 INFO [web-01] health cpu=44.5% memory=58.3% response_time=106ms
+2026-12-07 09:45:06 INFO [web-02] health cpu=46.6% memory=61.4% response_time=132ms
+2026-12-07 09:45:12 INFO [db-01] health cpu=34.5% memory=71.4% response_time=134ms
+2026-12-07 09:45:26 INFO [web-01] order 38846 completed
+2026-12-07 09:46:00 INFO [web-01] health cpu=45.1% memory=56.7% response_time=112ms
+2026-12-07 09:46:06 INFO [web-02] health cpu=45.9% memory=61.1% response_time=113ms
+2026-12-07 09:46:12 INFO [db-01] health cpu=35.3% memory=69.9% response_time=111ms
+2026-12-07 09:46:41 INFO [web-01] order 36116 completed
+2026-12-07 09:47:00 INFO [web-01] health cpu=43.7% memory=57.8% response_time=126ms
+2026-12-07 09:47:06 INFO [web-02] health cpu=47.2% memory=60.4% response_time=125ms
+2026-12-07 09:47:12 INFO [db-01] health cpu=33.0% memory=70.4% response_time=127ms
+2026-12-07 09:47:29 INFO [web-02] order 59729 completed
+2026-12-07 09:47:41 INFO [web-02] order 24541 completed
+2026-12-07 09:47:51 INFO [web-02] order 62803 completed
+2026-12-07 09:48:00 INFO [web-01] health cpu=44.5% memory=57.1% response_time=130ms
+2026-12-07 09:48:06 INFO [web-02] health cpu=46.5% memory=60.3% response_time=127ms
+2026-12-07 09:48:12 INFO [db-01] health cpu=34.4% memory=69.1% response_time=120ms
+2026-12-07 09:48:38 INFO [web-01] order 55946 completed
+2026-12-07 09:48:48 INFO [web-01] order 89412 completed
+2026-12-07 09:49:00 INFO [web-01] health cpu=43.2% memory=57.8% response_time=122ms
+2026-12-07 09:49:06 INFO [web-02] health cpu=46.1% memory=60.0% response_time=129ms
+2026-12-07 09:49:12 INFO [db-01] health cpu=36.3% memory=69.6% response_time=120ms
+2026-12-07 09:49:52 INFO [web-02] order 80217 completed
+2026-12-07 09:50:00 INFO [web-01] health cpu=44.9% memory=58.3% response_time=114ms
+2026-12-07 09:50:06 INFO [web-02] health cpu=48.0% memory=60.7% response_time=106ms
+2026-12-07 09:50:12 INFO [db-01] health cpu=36.7% memory=69.9% response_time=119ms
+2026-12-07 09:50:25 INFO [web-01] order 13705 completed
+2026-12-07 09:51:00 INFO [web-01] health cpu=43.8% memory=57.5% response_time=119ms
+2026-12-07 09:51:06 INFO [web-02] health cpu=43.9% memory=61.0% response_time=119ms
+2026-12-07 09:51:12 INFO [db-01] health cpu=35.6% memory=70.6% response_time=119ms
+2026-12-07 09:51:23 INFO [web-02] order 49234 completed
+2026-12-07 09:51:36 INFO [web-01] order 47657 completed
+2026-12-07 09:52:00 INFO [web-01] health cpu=45.4% memory=58.2% response_time=115ms
+2026-12-07 09:52:06 INFO [web-02] health cpu=47.7% memory=59.5% response_time=122ms
+2026-12-07 09:52:12 INFO [db-01] health cpu=33.1% memory=69.0% response_time=130ms
+2026-12-07 09:52:30 INFO [web-02] order 72141 completed
+2026-12-07 09:52:38 INFO [web-01] order 57148 completed
+2026-12-07 09:53:00 INFO [web-01] health cpu=41.3% memory=57.9% response_time=126ms
+2026-12-07 09:53:06 INFO [web-02] health cpu=47.4% memory=59.3% response_time=121ms
+2026-12-07 09:53:12 INFO [db-01] health cpu=37.2% memory=68.6% response_time=120ms
+2026-12-07 09:53:18 INFO [web-01] order 92453 completed
+2026-12-07 09:53:38 INFO [web-01] order 31722 completed
+2026-12-07 09:53:55 INFO [web-01] order 36730 completed
+2026-12-07 09:54:00 INFO [web-01] health cpu=46.6% memory=57.0% response_time=119ms
+2026-12-07 09:54:06 INFO [web-02] health cpu=49.1% memory=60.6% response_time=113ms
+2026-12-07 09:54:12 INFO [db-01] health cpu=33.9% memory=69.8% response_time=120ms
+2026-12-07 09:54:41 INFO [web-01] order 68984 completed
+2026-12-07 09:55:00 INFO [web-01] health cpu=47.2% memory=58.4% response_time=118ms
+2026-12-07 09:55:06 INFO [web-02] health cpu=46.5% memory=60.0% response_time=112ms
+2026-12-07 09:55:12 INFO [db-01] health cpu=35.4% memory=70.4% response_time=110ms
+2026-12-07 09:55:24 INFO [web-01] order 27781 completed
+2026-12-07 09:55:47 INFO [web-02] order 76693 completed
+2026-12-07 09:55:47 INFO [web-02] order 82333 completed
+2026-12-07 09:56:00 INFO [web-01] health cpu=44.2% memory=58.7% response_time=121ms
+2026-12-07 09:56:06 INFO [web-02] health cpu=46.5% memory=60.4% response_time=134ms
+2026-12-07 09:56:12 INFO [db-01] health cpu=33.2% memory=70.0% response_time=122ms
+2026-12-07 09:56:20 INFO [web-01] order 81705 completed
+2026-12-07 09:56:38 INFO [web-02] order 77948 completed
+2026-12-07 09:56:42 INFO [web-02] order 33979 completed
+2026-12-07 09:57:00 INFO [web-01] health cpu=41.0% memory=58.6% response_time=131ms
+2026-12-07 09:57:06 INFO [web-02] health cpu=44.9% memory=60.0% response_time=122ms
+2026-12-07 09:57:12 INFO [db-01] health cpu=36.2% memory=69.9% response_time=110ms
+2026-12-07 09:57:38 INFO [web-02] order 73644 completed
+2026-12-07 09:58:00 INFO [web-01] health cpu=45.7% memory=58.8% response_time=108ms
+2026-12-07 09:58:06 INFO [web-02] health cpu=45.1% memory=60.1% response_time=130ms
+2026-12-07 09:58:12 INFO [db-01] health cpu=33.3% memory=69.8% response_time=117ms
+2026-12-07 09:58:19 INFO [web-02] order 94351 completed
+2026-12-07 09:58:21 INFO [web-01] order 58667 completed
+2026-12-07 09:59:00 INFO [web-01] health cpu=46.3% memory=58.2% response_time=113ms
+2026-12-07 09:59:06 INFO [web-02] health cpu=44.8% memory=60.6% response_time=130ms
+2026-12-07 09:59:12 INFO [db-01] health cpu=34.5% memory=70.1% response_time=125ms
+2026-12-07 09:59:54 INFO [web-02] order 90028 completed
+2026-12-07 10:00:00 INFO [web-01] health cpu=43.0% memory=58.3% response_time=124ms
+2026-12-07 10:00:06 INFO [web-02] health cpu=46.8% memory=60.0% response_time=123ms
+2026-12-07 10:00:12 INFO [db-01] health cpu=35.1% memory=70.6% response_time=125ms
+2026-12-07 10:00:42 INFO [web-01] order 92721 completed
+2026-12-07 10:00:50 INFO [web-01] order 46987 completed
+2026-12-07 10:00:56 INFO [web-01] order 66524 completed
+2026-12-07 10:01:00 INFO [web-01] health cpu=44.9% memory=58.7% response_time=119ms
+2026-12-07 10:01:06 INFO [web-02] health cpu=45.8% memory=60.4% response_time=130ms
+2026-12-07 10:01:12 INFO [db-01] health cpu=35.3% memory=69.9% response_time=124ms
+2026-12-07 10:01:24 INFO [web-02] order 98420 completed
+2026-12-07 10:01:33 INFO [web-01] order 92130 completed
+2026-12-07 10:01:33 INFO [web-01] order 28640 completed
+2026-12-07 10:02:00 INFO [web-01] health cpu=44.4% memory=58.5% response_time=125ms
+2026-12-07 10:02:06 INFO [web-02] health cpu=43.3% memory=60.5% response_time=139ms
+2026-12-07 10:02:12 INFO [db-01] health cpu=33.6% memory=70.5% response_time=118ms
+2026-12-07 10:02:28 INFO [web-01] order 25085 completed
+2026-12-07 10:03:00 INFO [web-01] health cpu=44.9% memory=58.2% response_time=123ms
+2026-12-07 10:03:06 INFO [web-02] health cpu=44.0% memory=60.3% response_time=134ms
+2026-12-07 10:03:12 INFO [db-01] health cpu=35.5% memory=69.2% response_time=145ms
+2026-12-07 10:03:27 INFO [web-02] order 81570 completed
+2026-12-07 10:03:55 INFO [web-02] order 23606 completed
+2026-12-07 10:04:00 INFO [web-01] health cpu=43.6% memory=58.5% response_time=113ms
+2026-12-07 10:04:06 INFO [web-02] health cpu=46.2% memory=59.0% response_time=120ms
+2026-12-07 10:04:12 INFO [db-01] health cpu=33.5% memory=69.4% response_time=116ms
+2026-12-07 10:04:29 INFO [web-01] order 51536 completed
+2026-12-07 10:04:35 INFO [web-02] order 36274 completed
+2026-12-07 10:04:47 INFO [web-02] order 33521 completed
+2026-12-07 10:05:00 INFO [web-01] health cpu=43.6% memory=58.4% response_time=119ms
+2026-12-07 10:05:06 INFO [web-02] health cpu=49.9% memory=59.0% response_time=127ms
+2026-12-07 10:05:12 INFO [db-01] health cpu=36.6% memory=70.1% response_time=121ms
+2026-12-07 10:05:48 INFO [web-02] order 78843 completed
+2026-12-07 10:06:00 INFO [web-01] health cpu=43.6% memory=57.2% response_time=114ms
+2026-12-07 10:06:06 INFO [web-02] health cpu=46.5% memory=60.7% response_time=115ms
+2026-12-07 10:06:12 INFO [db-01] health cpu=35.3% memory=69.2% response_time=129ms
+2026-12-07 10:06:25 INFO [web-01] order 54697 completed
+2026-12-07 10:06:29 INFO [web-02] order 45357 completed
+2026-12-07 10:06:31 INFO [web-02] order 54741 completed
+2026-12-07 10:07:00 INFO [web-01] health cpu=43.2% memory=57.6% response_time=119ms
+2026-12-07 10:07:06 INFO [web-02] health cpu=44.9% memory=60.4% response_time=123ms
+2026-12-07 10:07:12 INFO [db-01] health cpu=36.0% memory=69.6% response_time=121ms
+2026-12-07 10:07:20 INFO [web-02] order 65768 completed
+2026-12-07 10:07:38 INFO [web-02] order 90976 completed
+2026-12-07 10:07:39 INFO [web-02] order 17779 completed
+2026-12-07 10:08:00 INFO [web-01] health cpu=44.1% memory=58.1% response_time=128ms
+2026-12-07 10:08:06 INFO [web-02] health cpu=46.6% memory=60.0% response_time=117ms
+2026-12-07 10:08:12 INFO [db-01] health cpu=34.3% memory=69.9% response_time=120ms
+2026-12-07 10:08:32 INFO [web-02] order 58767 completed
+2026-12-07 10:08:32 INFO [web-01] order 86600 completed
+2026-12-07 10:08:37 INFO [web-02] order 67573 completed
+2026-12-07 10:09:00 INFO [web-01] health cpu=42.5% memory=58.0% response_time=113ms
+2026-12-07 10:09:06 INFO [web-02] health cpu=46.5% memory=61.2% response_time=120ms
+2026-12-07 10:09:12 INFO [db-01] health cpu=35.0% memory=70.6% response_time=122ms
+2026-12-07 10:09:19 INFO [web-02] order 80039 completed
+2026-12-07 10:10:00 INFO [web-01] health cpu=42.7% memory=57.8% response_time=123ms
+2026-12-07 10:10:06 INFO [web-02] health cpu=43.3% memory=60.5% response_time=122ms
+2026-12-07 10:10:12 INFO [db-01] health cpu=33.5% memory=70.4% response_time=115ms
+2026-12-07 10:10:52 INFO [web-02] order 82447 completed
+2026-12-07 10:11:00 INFO [web-01] health cpu=44.2% memory=59.2% response_time=125ms
+2026-12-07 10:11:06 INFO [web-02] health cpu=45.5% memory=60.5% response_time=118ms
+2026-12-07 10:11:12 INFO [db-01] health cpu=35.2% memory=70.1% response_time=135ms
+2026-12-07 10:11:36 INFO [web-01] order 60957 completed
+2026-12-07 10:12:00 INFO [web-01] health cpu=45.9% memory=57.1% response_time=131ms
+2026-12-07 10:12:06 INFO [web-02] health cpu=44.1% memory=60.5% response_time=118ms
+2026-12-07 10:12:12 INFO [db-01] health cpu=33.4% memory=70.2% response_time=110ms
+2026-12-07 10:12:30 INFO [web-02] order 92753 completed
+2026-12-07 10:12:52 INFO [web-02] order 94433 completed
+2026-12-07 10:12:56 INFO [web-01] order 11244 completed
+2026-12-07 10:13:00 INFO [web-01] health cpu=45.6% memory=58.9% response_time=111ms
+2026-12-07 10:13:06 INFO [web-02] health cpu=46.8% memory=59.8% response_time=116ms
+2026-12-07 10:13:12 INFO [db-01] health cpu=35.4% memory=69.9% response_time=119ms
+2026-12-07 10:13:27 INFO [web-02] order 80654 completed
+2026-12-07 10:13:33 INFO [web-02] order 69765 completed
+2026-12-07 10:13:38 INFO [web-01] order 33591 completed
+2026-12-07 10:14:00 INFO [web-01] health cpu=45.6% memory=58.8% response_time=112ms
+2026-12-07 10:14:06 INFO [web-02] health cpu=47.2% memory=59.8% response_time=123ms
+2026-12-07 10:14:12 INFO [db-01] health cpu=33.0% memory=69.4% response_time=118ms
+2026-12-07 10:14:20 INFO [web-02] order 50906 completed
+2026-12-07 10:14:42 INFO [web-02] order 38320 completed
+2026-12-07 10:14:51 INFO [web-01] order 68597 completed
+2026-12-07 10:15:00 INFO [web-01] health cpu=49.3% memory=59.1% response_time=122ms
+2026-12-07 10:15:06 INFO [web-02] health cpu=42.7% memory=58.8% response_time=125ms
+2026-12-07 10:15:12 INFO [db-01] health cpu=35.0% memory=70.9% response_time=115ms
+2026-12-07 10:15:37 INFO [web-02] order 99245 completed
+2026-12-07 10:15:50 INFO [web-01] order 41034 completed
+2026-12-07 10:16:00 INFO [web-01] health cpu=46.7% memory=59.2% response_time=125ms
+2026-12-07 10:16:06 INFO [web-02] health cpu=47.0% memory=60.9% response_time=119ms
+2026-12-07 10:16:12 INFO [db-01] health cpu=34.6% memory=70.1% response_time=123ms
+2026-12-07 10:16:24 INFO [web-02] order 37409 completed
+2026-12-07 10:16:26 INFO [web-02] order 89869 completed
+2026-12-07 10:16:27 INFO [web-02] order 88439 completed
+2026-12-07 10:17:00 INFO [web-01] health cpu=50.1% memory=58.9% response_time=110ms
+2026-12-07 10:17:06 INFO [web-02] health cpu=44.9% memory=61.0% response_time=114ms
+2026-12-07 10:17:12 INFO [db-01] health cpu=35.9% memory=69.5% response_time=126ms
+2026-12-07 10:17:24 INFO [web-02] order 99871 completed
+2026-12-07 10:17:37 INFO [web-02] order 75619 completed
+2026-12-07 10:17:56 INFO [web-02] order 63235 completed
+2026-12-07 10:18:00 INFO [web-01] health cpu=50.9% memory=59.7% response_time=120ms
+2026-12-07 10:18:06 INFO [web-02] health cpu=48.1% memory=60.8% response_time=113ms
+2026-12-07 10:18:12 INFO [db-01] health cpu=34.4% memory=68.8% response_time=118ms
+2026-12-07 10:18:32 INFO [web-01] order 86390 completed
+2026-12-07 10:18:42 INFO [web-01] order 68543 completed
+2026-12-07 10:19:00 INFO [web-01] health cpu=49.3% memory=60.2% response_time=113ms
+2026-12-07 10:19:06 INFO [web-02] health cpu=44.3% memory=60.8% response_time=111ms
+2026-12-07 10:19:12 INFO [db-01] health cpu=34.7% memory=69.5% response_time=110ms
+2026-12-07 10:19:29 INFO [web-01] order 65439 completed
+2026-12-07 10:19:39 INFO [web-02] order 95351 completed
+2026-12-07 10:20:00 INFO [web-01] health cpu=49.4% memory=59.2% response_time=108ms
+2026-12-07 10:20:06 INFO [web-02] health cpu=47.4% memory=59.8% response_time=114ms
+2026-12-07 10:20:12 INFO [db-01] health cpu=34.4% memory=69.8% response_time=110ms
+2026-12-07 10:20:24 INFO [web-02] order 32614 completed
+2026-12-07 10:20:39 INFO [web-02] order 35718 completed
+2026-12-07 10:20:53 INFO [web-02] order 24012 completed
+2026-12-07 10:21:00 INFO [web-01] health cpu=51.6% memory=59.0% response_time=118ms
+2026-12-07 10:21:06 INFO [web-02] health cpu=45.7% memory=59.8% response_time=115ms
+2026-12-07 10:21:12 INFO [db-01] health cpu=34.3% memory=69.9% response_time=116ms
+2026-12-07 10:21:28 INFO [web-02] order 46222 completed
+2026-12-07 10:21:51 INFO [web-02] order 62076 completed
+2026-12-07 10:22:00 INFO [web-01] health cpu=51.4% memory=59.9% response_time=115ms
+2026-12-07 10:22:06 INFO [web-02] health cpu=47.0% memory=60.4% response_time=126ms
+2026-12-07 10:22:12 INFO [db-01] health cpu=35.9% memory=69.8% response_time=126ms
+2026-12-07 10:22:53 INFO [web-01] order 27748 completed
+2026-12-07 10:22:54 INFO [web-01] order 42369 completed
+2026-12-07 10:22:56 INFO [web-02] order 54985 completed
+2026-12-07 10:23:00 INFO [web-01] health cpu=51.4% memory=59.7% response_time=120ms
+2026-12-07 10:23:06 INFO [web-02] health cpu=42.1% memory=59.5% response_time=126ms
+2026-12-07 10:23:12 INFO [db-01] health cpu=37.3% memory=70.8% response_time=126ms
+2026-12-07 10:23:53 INFO [web-02] order 66117 completed
+2026-12-07 10:23:56 INFO [web-01] order 58808 completed
+2026-12-07 10:24:00 INFO [web-01] health cpu=50.8% memory=59.3% response_time=120ms
+2026-12-07 10:24:06 INFO [web-02] health cpu=47.2% memory=60.8% response_time=120ms
+2026-12-07 10:24:12 INFO [db-01] health cpu=33.7% memory=70.4% response_time=116ms
+2026-12-07 10:24:18 INFO [web-01] order 76178 completed
+2026-12-07 10:24:32 INFO [web-01] order 92344 completed
+2026-12-07 10:24:46 INFO [web-01] order 94442 completed
+2026-12-07 10:25:00 INFO [web-01] health cpu=54.0% memory=60.1% response_time=108ms
+2026-12-07 10:25:06 INFO [web-02] health cpu=46.9% memory=60.9% response_time=117ms
+2026-12-07 10:25:12 INFO [db-01] health cpu=38.5% memory=69.3% response_time=119ms
+2026-12-07 10:25:23 INFO [web-01] order 99205 completed
+2026-12-07 10:25:29 INFO [web-01] order 81309 completed
+2026-12-07 10:25:31 INFO [web-01] order 43959 completed
+2026-12-07 10:26:00 INFO [web-01] health cpu=54.5% memory=61.5% response_time=121ms
+2026-12-07 10:26:06 INFO [web-02] health cpu=47.3% memory=60.4% response_time=113ms
+2026-12-07 10:26:12 INFO [db-01] health cpu=37.1% memory=69.9% response_time=120ms
+2026-12-07 10:26:20 INFO [web-02] order 32391 completed
+2026-12-07 10:27:00 INFO [web-01] health cpu=57.4% memory=60.8% response_time=127ms
+2026-12-07 10:27:06 INFO [web-02] health cpu=45.6% memory=59.9% response_time=105ms
+2026-12-07 10:27:12 INFO [db-01] health cpu=35.3% memory=70.1% response_time=120ms
+2026-12-07 10:27:26 INFO [web-02] order 41011 completed
+2026-12-07 10:27:35 INFO [web-02] order 92214 completed
+2026-12-07 10:27:49 INFO [web-02] order 38164 completed
+2026-12-07 10:28:00 INFO [web-01] health cpu=55.9% memory=61.4% response_time=128ms
+2026-12-07 10:28:06 INFO [web-02] health cpu=46.7% memory=59.7% response_time=111ms
+2026-12-07 10:28:12 INFO [db-01] health cpu=34.0% memory=70.1% response_time=116ms
+2026-12-07 10:28:26 INFO [web-02] order 84576 completed
+2026-12-07 10:28:37 INFO [web-02] order 96813 completed
+2026-12-07 10:29:00 INFO [web-01] health cpu=56.4% memory=60.8% response_time=124ms
+2026-12-07 10:29:06 INFO [web-02] health cpu=44.2% memory=60.1% response_time=114ms
+2026-12-07 10:29:12 INFO [db-01] health cpu=34.1% memory=70.2% response_time=111ms
+2026-12-07 10:29:38 INFO [web-02] order 78406 completed
+2026-12-07 10:29:54 INFO [web-01] order 67494 completed
+2026-12-07 10:30:00 INFO [web-01] health cpu=57.7% memory=61.6% response_time=127ms
+2026-12-07 10:30:06 INFO [web-02] health cpu=46.0% memory=60.0% response_time=111ms
+2026-12-07 10:30:12 INFO [db-01] health cpu=35.1% memory=69.9% response_time=138ms
+2026-12-07 10:30:42 INFO [web-01] order 76611 completed
+2026-12-07 10:30:51 INFO [web-01] order 16282 completed
+2026-12-07 10:31:00 INFO [web-01] health cpu=57.8% memory=61.8% response_time=116ms
+2026-12-07 10:31:06 INFO [web-02] health cpu=46.7% memory=60.2% response_time=112ms
+2026-12-07 10:31:12 INFO [db-01] health cpu=32.3% memory=70.7% response_time=116ms
+2026-12-07 10:31:55 INFO [web-01] order 41125 completed
+2026-12-07 10:31:55 INFO [web-01] order 24899 completed
+2026-12-07 10:32:00 INFO [web-01] health cpu=60.4% memory=60.6% response_time=133ms
+2026-12-07 10:32:06 INFO [web-02] health cpu=45.5% memory=60.0% response_time=109ms
+2026-12-07 10:32:12 INFO [db-01] health cpu=36.9% memory=68.5% response_time=126ms
+2026-12-07 10:32:37 INFO [web-02] order 98637 completed
+2026-12-07 10:33:00 INFO [web-01] health cpu=58.6% memory=61.7% response_time=117ms
+2026-12-07 10:33:06 INFO [web-02] health cpu=45.3% memory=60.1% response_time=114ms
+2026-12-07 10:33:12 INFO [db-01] health cpu=33.4% memory=71.2% response_time=110ms
+2026-12-07 10:33:29 INFO [web-02] order 72016 completed
+2026-12-07 10:33:47 INFO [web-01] order 56872 completed
+2026-12-07 10:34:00 INFO [web-01] health cpu=60.6% memory=61.3% response_time=131ms
+2026-12-07 10:34:06 INFO [web-02] health cpu=46.2% memory=59.0% response_time=120ms
+2026-12-07 10:34:12 INFO [db-01] health cpu=33.2% memory=70.2% response_time=113ms
+2026-12-07 10:34:21 INFO [web-01] order 75720 completed
+2026-12-07 10:34:27 INFO [web-01] order 51838 completed
+2026-12-07 10:35:00 INFO [web-01] health cpu=60.2% memory=62.3% response_time=115ms
+2026-12-07 10:35:06 INFO [web-02] health cpu=44.3% memory=59.2% response_time=125ms
+2026-12-07 10:35:12 INFO [db-01] health cpu=36.9% memory=70.8% response_time=110ms
+2026-12-07 10:35:32 INFO [web-02] order 45714 completed
+2026-12-07 10:35:38 INFO [web-01] order 39915 completed
+2026-12-07 10:36:00 INFO [web-01] health cpu=62.8% memory=62.8% response_time=149ms
+2026-12-07 10:36:06 INFO [web-02] health cpu=46.3% memory=59.3% response_time=126ms
+2026-12-07 10:36:12 INFO [db-01] health cpu=33.6% memory=69.2% response_time=125ms
+2026-12-07 10:36:25 INFO [web-01] order 28072 completed
+2026-12-07 10:36:25 INFO [web-02] order 17639 completed
+2026-12-07 10:36:43 INFO [web-01] order 12875 completed
+2026-12-07 10:37:00 INFO [web-01] health cpu=61.5% memory=62.8% response_time=134ms
+2026-12-07 10:37:06 INFO [web-02] health cpu=46.5% memory=60.3% response_time=122ms
+2026-12-07 10:37:12 INFO [db-01] health cpu=38.3% memory=69.9% response_time=116ms
+2026-12-07 10:37:26 INFO [web-02] order 75245 completed
+2026-12-07 10:37:34 INFO [web-01] order 30663 completed
+2026-12-07 10:38:00 INFO [web-01] health cpu=61.5% memory=63.0% response_time=150ms
+2026-12-07 10:38:06 INFO [web-02] health cpu=45.5% memory=60.2% response_time=139ms
+2026-12-07 10:38:12 INFO [db-01] health cpu=34.4% memory=70.5% response_time=127ms
+2026-12-07 10:38:26 INFO [web-02] order 41964 completed
+2026-12-07 10:39:00 INFO [web-01] health cpu=62.7% memory=61.7% response_time=167ms
+2026-12-07 10:39:06 INFO [web-02] health cpu=44.8% memory=60.6% response_time=131ms
+2026-12-07 10:39:12 INFO [db-01] health cpu=36.0% memory=68.9% response_time=122ms
+2026-12-07 10:39:39 INFO [web-02] order 10217 completed
+2026-12-07 10:40:00 INFO [web-01] health cpu=62.2% memory=63.6% response_time=151ms
+2026-12-07 10:40:06 INFO [web-02] health cpu=43.0% memory=58.9% response_time=120ms
+2026-12-07 10:40:12 INFO [db-01] health cpu=36.0% memory=70.1% response_time=123ms
+2026-12-07 10:40:53 INFO [web-01] order 69541 completed
+2026-12-07 10:41:00 INFO [web-01] health cpu=65.0% memory=63.1% response_time=187ms
+2026-12-07 10:41:06 INFO [web-02] health cpu=47.0% memory=59.7% response_time=116ms
+2026-12-07 10:41:12 INFO [db-01] health cpu=38.5% memory=71.3% response_time=126ms
+2026-12-07 10:41:31 INFO [web-01] order 23985 completed
+2026-12-07 10:41:34 INFO [web-02] order 55226 completed
+2026-12-07 10:42:00 INFO [web-01] health cpu=65.5% memory=63.3% response_time=184ms
+2026-12-07 10:42:06 INFO [web-02] health cpu=48.5% memory=59.8% response_time=117ms
+2026-12-07 10:42:12 INFO [db-01] health cpu=35.6% memory=69.7% response_time=126ms
+2026-12-07 10:42:22 INFO [web-02] order 89612 completed
+2026-12-07 10:43:00 INFO [web-01] health cpu=64.8% memory=63.2% response_time=180ms
+2026-12-07 10:43:06 INFO [web-02] health cpu=45.4% memory=59.0% response_time=126ms
+2026-12-07 10:43:12 INFO [db-01] health cpu=35.2% memory=70.4% response_time=107ms
+2026-12-07 10:43:18 INFO [web-01] order 58422 completed
+2026-12-07 10:43:51 INFO [web-02] order 46447 completed
+2026-12-07 10:44:00 INFO [web-01] health cpu=64.8% memory=63.9% response_time=193ms
+2026-12-07 10:44:06 INFO [web-02] health cpu=44.8% memory=60.4% response_time=115ms
+2026-12-07 10:44:12 INFO [db-01] health cpu=36.9% memory=69.3% response_time=121ms
+2026-12-07 10:44:18 INFO [web-01] order 49966 completed
+2026-12-07 10:44:25 INFO [web-01] order 96456 completed
+2026-12-07 10:45:00 INFO [web-01] health cpu=67.0% memory=63.4% response_time=221ms
+2026-12-07 10:45:06 INFO [web-02] health cpu=46.3% memory=60.7% response_time=114ms
+2026-12-07 10:45:12 INFO [db-01] health cpu=35.9% memory=69.0% response_time=128ms
+2026-12-07 10:45:56 INFO [web-01] order 59681 completed
+2026-12-07 10:46:00 INFO [web-01] health cpu=68.5% memory=63.3% response_time=249ms
+2026-12-07 10:46:06 INFO [web-02] health cpu=46.0% memory=60.0% response_time=119ms
+2026-12-07 10:46:12 INFO [db-01] health cpu=33.4% memory=69.4% response_time=122ms
+2026-12-07 10:46:52 INFO [web-01] order 97260 completed
+2026-12-07 10:47:00 INFO [web-01] health cpu=66.0% memory=64.6% response_time=217ms
+2026-12-07 10:47:06 INFO [web-02] health cpu=45.6% memory=60.4% response_time=132ms
+2026-12-07 10:47:12 INFO [db-01] health cpu=35.2% memory=69.8% response_time=120ms
+2026-12-07 10:47:45 INFO [web-01] order 35142 completed
+2026-12-07 10:47:45 INFO [web-02] order 52164 completed
+2026-12-07 10:47:52 INFO [web-01] order 52763 completed
+2026-12-07 10:48:00 INFO [web-01] health cpu=68.1% memory=65.2% response_time=222ms
+2026-12-07 10:48:06 INFO [web-02] health cpu=46.2% memory=60.4% response_time=109ms
+2026-12-07 10:48:12 INFO [db-01] health cpu=33.9% memory=69.4% response_time=128ms
+2026-12-07 10:48:28 INFO [web-01] order 31621 completed
+2026-12-07 10:48:39 INFO [web-02] order 67413 completed
+2026-12-07 10:48:46 INFO [web-02] order 92486 completed
+2026-12-07 10:49:00 INFO [web-01] health cpu=70.3% memory=63.9% response_time=266ms
+2026-12-07 10:49:06 INFO [web-02] health cpu=47.6% memory=59.9% response_time=115ms
+2026-12-07 10:49:12 INFO [db-01] health cpu=36.3% memory=69.6% response_time=120ms
+2026-12-07 10:49:20 INFO [web-02] order 49747 completed
+2026-12-07 10:49:41 INFO [web-02] order 76877 completed
+2026-12-07 10:50:00 INFO [web-01] health cpu=69.1% memory=65.0% response_time=249ms
+2026-12-07 10:50:06 INFO [web-02] health cpu=46.8% memory=59.7% response_time=114ms
+2026-12-07 10:50:12 INFO [db-01] health cpu=37.1% memory=69.1% response_time=116ms
+2026-12-07 10:50:27 INFO [web-02] order 80116 completed
+2026-12-07 10:50:38 INFO [web-02] order 35149 completed
+2026-12-07 10:50:51 INFO [web-02] order 21436 completed
+2026-12-07 10:51:00 INFO [web-01] health cpu=71.2% memory=64.5% response_time=279ms
+2026-12-07 10:51:06 INFO [web-02] health cpu=44.4% memory=59.9% response_time=121ms
+2026-12-07 10:51:12 INFO [db-01] health cpu=34.0% memory=70.3% response_time=120ms
+2026-12-07 10:51:53 INFO [web-02] order 10067 completed
+2026-12-07 10:51:55 INFO [web-02] order 98479 completed
+2026-12-07 10:51:56 INFO [web-01] order 91933 completed
+2026-12-07 10:52:00 INFO [web-01] health cpu=70.2% memory=64.2% response_time=260ms
+2026-12-07 10:52:06 INFO [web-02] health cpu=43.7% memory=60.0% response_time=120ms
+2026-12-07 10:52:12 INFO [db-01] health cpu=33.4% memory=71.0% response_time=123ms
+2026-12-07 10:52:30 WARNING [web-01] worker queue growing, 20 requests waiting
+2026-12-07 10:52:35 INFO [web-02] order 50725 completed
+2026-12-07 10:52:48 INFO [web-01] order 91952 completed
+2026-12-07 10:53:00 INFO [web-01] health cpu=72.7% memory=64.4% response_time=304ms
+2026-12-07 10:53:06 INFO [web-02] health cpu=45.7% memory=59.5% response_time=122ms
+2026-12-07 10:53:12 INFO [db-01] health cpu=34.5% memory=69.9% response_time=113ms
+2026-12-07 10:53:24 INFO [web-02] order 30695 completed
+2026-12-07 10:54:00 INFO [web-01] health cpu=72.2% memory=64.4% response_time=295ms
+2026-12-07 10:54:06 INFO [web-02] health cpu=48.1% memory=60.1% response_time=111ms
+2026-12-07 10:54:12 INFO [db-01] health cpu=34.8% memory=69.1% response_time=120ms
+2026-12-07 10:54:23 INFO [web-02] order 83353 completed
+2026-12-07 10:54:27 INFO [web-02] order 85942 completed
+2026-12-07 10:55:00 INFO [web-01] health cpu=72.6% memory=65.8% response_time=290ms
+2026-12-07 10:55:06 INFO [web-02] health cpu=45.3% memory=59.4% response_time=113ms
+2026-12-07 10:55:12 INFO [db-01] health cpu=35.3% memory=70.1% response_time=131ms
+2026-12-07 10:55:21 INFO [web-02] order 64932 completed
+2026-12-07 10:55:25 INFO [web-01] order 63377 completed
+2026-12-07 10:55:29 INFO [web-01] order 11051 completed
+2026-12-07 10:56:00 INFO [web-01] health cpu=73.8% memory=66.2% response_time=306ms
+2026-12-07 10:56:06 INFO [web-02] health cpu=44.2% memory=58.9% response_time=114ms
+2026-12-07 10:56:12 INFO [db-01] health cpu=36.1% memory=69.6% response_time=122ms
+2026-12-07 10:56:27 INFO [web-02] order 58483 completed
+2026-12-07 10:56:30 WARNING [web-01] worker queue growing, 44 requests waiting
+2026-12-07 10:56:31 INFO [web-02] order 12683 completed
+2026-12-07 10:56:54 INFO [web-02] order 76562 completed
+2026-12-07 10:57:00 INFO [web-01] health cpu=75.7% memory=65.2% response_time=338ms
+2026-12-07 10:57:06 INFO [web-02] health cpu=46.8% memory=60.0% response_time=126ms
+2026-12-07 10:57:12 INFO [db-01] health cpu=33.9% memory=70.4% response_time=123ms
+2026-12-07 10:57:40 INFO [web-02] order 79349 completed
+2026-12-07 10:58:00 INFO [web-01] health cpu=72.6% memory=66.1% response_time=288ms
+2026-12-07 10:58:06 INFO [web-02] health cpu=45.4% memory=59.0% response_time=127ms
+2026-12-07 10:58:12 INFO [db-01] health cpu=37.5% memory=69.7% response_time=119ms
+2026-12-07 10:58:22 INFO [web-02] order 56726 completed
+2026-12-07 10:58:28 INFO [web-02] order 94592 completed
+2026-12-07 10:58:39 INFO [web-02] order 30168 completed
+2026-12-07 10:59:00 INFO [web-01] health cpu=76.5% memory=65.4% response_time=345ms
+2026-12-07 10:59:06 INFO [web-02] health cpu=45.1% memory=60.8% response_time=142ms
+2026-12-07 10:59:12 INFO [db-01] health cpu=33.3% memory=70.4% response_time=119ms
+2026-12-07 10:59:27 INFO [web-02] order 68821 completed
+2026-12-07 10:59:45 INFO [web-02] order 95554 completed
+2026-12-07 10:59:49 INFO [web-01] order 78579 completed
+2026-12-07 11:00:00 INFO [web-01] health cpu=76.6% memory=66.9% response_time=369ms
+2026-12-07 11:00:06 INFO [web-02] health cpu=47.7% memory=59.9% response_time=100ms
+2026-12-07 11:00:12 INFO [db-01] health cpu=38.1% memory=69.0% response_time=122ms
+2026-12-07 11:00:23 INFO [web-01] order 71976 completed
+2026-12-07 11:00:30 WARNING [web-01] worker queue growing, 68 requests waiting
+2026-12-07 11:00:39 INFO [web-02] order 50873 completed
+2026-12-07 11:00:42 INFO [web-01] order 78877 completed
+2026-12-07 11:01:00 INFO [web-01] health cpu=78.7% memory=65.4% response_time=383ms
+2026-12-07 11:01:06 INFO [web-02] health cpu=45.9% memory=59.6% response_time=126ms
+2026-12-07 11:01:12 INFO [db-01] health cpu=33.2% memory=69.3% response_time=122ms
+2026-12-07 11:01:49 INFO [web-01] order 84073 completed
+2026-12-07 11:02:00 INFO [web-01] health cpu=76.4% memory=65.9% response_time=335ms
+2026-12-07 11:02:06 INFO [web-02] health cpu=45.4% memory=60.4% response_time=126ms
+2026-12-07 11:02:12 INFO [db-01] health cpu=33.9% memory=69.5% response_time=124ms
+2026-12-07 11:02:36 INFO [web-01] order 19314 completed
+2026-12-07 11:03:00 INFO [web-01] health cpu=76.9% memory=66.0% response_time=354ms
+2026-12-07 11:03:06 INFO [web-02] health cpu=45.9% memory=60.4% response_time=114ms
+2026-12-07 11:03:12 INFO [db-01] health cpu=35.5% memory=69.9% response_time=114ms
+2026-12-07 11:03:18 INFO [web-01] order 91892 completed
+2026-12-07 11:03:19 INFO [web-01] order 85210 completed
+2026-12-07 11:03:50 INFO [web-02] order 63406 completed
+2026-12-07 11:04:00 INFO [web-01] health cpu=79.5% memory=66.9% response_time=407ms
+2026-12-07 11:04:06 INFO [web-02] health cpu=46.9% memory=59.6% response_time=120ms
+2026-12-07 11:04:12 INFO [db-01] health cpu=36.6% memory=70.9% response_time=119ms
+2026-12-07 11:04:30 WARNING [web-01] worker queue growing, 92 requests waiting
+2026-12-07 11:04:32 INFO [web-02] order 39118 completed
+2026-12-07 11:05:00 INFO [web-01] health cpu=78.1% memory=67.1% response_time=376ms
+2026-12-07 11:05:06 INFO [web-02] health cpu=48.2% memory=59.5% response_time=125ms
+2026-12-07 11:05:12 INFO [db-01] health cpu=32.4% memory=70.3% response_time=122ms
+2026-12-07 11:05:26 INFO [web-02] order 46402 completed
+2026-12-07 11:05:31 INFO [web-02] order 75545 completed
+2026-12-07 11:05:43 INFO [web-01] order 41005 completed
+2026-12-07 11:06:00 INFO [web-01] health cpu=78.6% memory=67.4% response_time=386ms
+2026-12-07 11:06:06 INFO [web-02] health cpu=45.3% memory=60.9% response_time=116ms
+2026-12-07 11:06:12 INFO [db-01] health cpu=36.6% memory=70.4% response_time=112ms
+2026-12-07 11:06:22 INFO [web-01] order 24191 completed
+2026-12-07 11:06:51 INFO [web-01] order 82749 completed
+2026-12-07 11:07:00 INFO [web-01] health cpu=82.8% memory=67.1% response_time=446ms
+2026-12-07 11:07:06 INFO [web-02] health cpu=46.6% memory=60.5% response_time=133ms
+2026-12-07 11:07:12 INFO [db-01] health cpu=34.5% memory=70.3% response_time=111ms
+2026-12-07 11:07:22 INFO [web-01] order 39653 completed
+2026-12-07 11:08:00 INFO [web-01] health cpu=80.1% memory=67.2% response_time=387ms
+2026-12-07 11:08:06 INFO [web-02] health cpu=45.9% memory=60.2% response_time=104ms
+2026-12-07 11:08:12 INFO [db-01] health cpu=38.3% memory=70.6% response_time=106ms
+2026-12-07 11:08:30 WARNING [web-01] worker queue growing, 116 requests waiting
+2026-12-07 11:08:39 INFO [web-01] order 21637 completed
+2026-12-07 11:09:00 INFO [web-01] health cpu=82.6% memory=67.9% response_time=444ms
+2026-12-07 11:09:06 INFO [web-02] health cpu=46.3% memory=59.6% response_time=115ms
+2026-12-07 11:09:12 INFO [db-01] health cpu=36.8% memory=69.7% response_time=126ms
+2026-12-07 11:09:35 INFO [web-01] order 24267 completed
+2026-12-07 11:09:40 INFO [web-01] order 57026 completed
+2026-12-07 11:09:49 INFO [web-02] order 87636 completed
+2026-12-07 11:10:00 INFO [web-01] health cpu=82.8% memory=67.7% response_time=442ms
+2026-12-07 11:10:06 INFO [web-02] health cpu=46.4% memory=60.9% response_time=118ms
+2026-12-07 11:10:12 INFO [db-01] health cpu=37.1% memory=70.7% response_time=119ms
+2026-12-07 11:10:31 INFO [web-02] order 36760 completed
+2026-12-07 11:10:43 INFO [web-01] order 52007 completed
+2026-12-07 11:10:52 INFO [web-01] order 43002 completed
+2026-12-07 11:11:00 INFO [web-01] health cpu=81.4% memory=67.4% response_time=421ms
+2026-12-07 11:11:06 INFO [web-02] health cpu=46.0% memory=59.8% response_time=112ms
+2026-12-07 11:11:12 INFO [db-01] health cpu=35.4% memory=69.6% response_time=112ms
+2026-12-07 11:11:27 INFO [web-01] order 77883 completed
+2026-12-07 11:11:55 INFO [web-02] order 99462 completed
+2026-12-07 11:11:55 INFO [web-02] order 50139 completed
+2026-12-07 11:12:00 INFO [web-01] health cpu=84.1% memory=68.9% response_time=449ms
+2026-12-07 11:12:06 INFO [web-02] health cpu=45.4% memory=60.9% response_time=117ms
+2026-12-07 11:12:12 INFO [db-01] health cpu=35.8% memory=69.6% response_time=119ms
+2026-12-07 11:12:18 INFO [web-01] order 76338 completed
+2026-12-07 11:12:30 WARNING [web-01] worker queue growing, 140 requests waiting
+2026-12-07 11:12:41 INFO [web-02] order 67491 completed
+2026-12-07 11:12:56 INFO [web-02] order 64306 completed
+2026-12-07 11:13:00 INFO [web-01] health cpu=82.9% memory=68.2% response_time=434ms
+2026-12-07 11:13:06 INFO [web-02] health cpu=44.8% memory=60.2% response_time=124ms
+2026-12-07 11:13:12 INFO [db-01] health cpu=34.8% memory=69.3% response_time=125ms
+2026-12-07 11:13:41 INFO [web-02] order 70864 completed
+2026-12-07 11:13:52 INFO [web-01] order 60434 completed
+2026-12-07 11:14:00 INFO [web-01] health cpu=84.0% memory=67.7% response_time=484ms
+2026-12-07 11:14:06 INFO [web-02] health cpu=46.6% memory=59.6% response_time=113ms
+2026-12-07 11:14:12 INFO [db-01] health cpu=36.3% memory=69.9% response_time=112ms
+2026-12-07 11:14:29 INFO [web-02] order 98952 completed
+2026-12-07 11:14:33 ERROR [web-01] request timed out after 8292 ms
+2026-12-07 11:14:36 ERROR [web-01] request timed out after 7129 ms
+2026-12-07 11:14:46 ERROR [web-01] request timed out after 5172 ms
+2026-12-07 11:14:48 INFO [web-01] order 27998 completed
+2026-12-07 11:15:00 INFO [web-01] health cpu=85.2% memory=69.5% response_time=460ms
+2026-12-07 11:15:06 INFO [web-02] health cpu=46.2% memory=61.5% response_time=115ms
+2026-12-07 11:15:12 INFO [db-01] health cpu=35.1% memory=70.1% response_time=117ms
+2026-12-07 11:15:22 ERROR [web-01] request timed out after 7334 ms
+2026-12-07 11:15:31 ERROR [web-01] request timed out after 7676 ms
+2026-12-07 11:15:48 ERROR [web-01] request timed out after 7573 ms
+2026-12-07 11:15:50 INFO [web-01] order 94448 completed
+2026-12-07 11:15:53 ERROR [web-01] request timed out after 8761 ms
+2026-12-07 11:16:00 INFO [web-01] health cpu=86.7% memory=68.6% response_time=495ms
+2026-12-07 11:16:06 INFO [web-02] health cpu=46.4% memory=59.6% response_time=124ms
+2026-12-07 11:16:12 INFO [db-01] health cpu=34.9% memory=69.3% response_time=121ms
+2026-12-07 11:16:30 WARNING [web-01] worker queue growing, 164 requests waiting
+2026-12-07 11:16:36 ERROR [web-01] request timed out after 6959 ms
+2026-12-07 11:16:42 ERROR [web-01] request timed out after 5031 ms
+2026-12-07 11:16:49 ERROR [web-01] request timed out after 7379 ms
+2026-12-07 11:16:52 INFO [web-01] order 20808 completed
+2026-12-07 11:17:00 INFO [web-01] health cpu=89.2% memory=69.0% response_time=528ms
+2026-12-07 11:17:06 INFO [web-02] health cpu=42.2% memory=59.2% response_time=126ms
+2026-12-07 11:17:12 INFO [db-01] health cpu=34.2% memory=70.6% response_time=120ms
+2026-12-07 11:17:20 ERROR [web-01] request timed out after 5456 ms
+2026-12-07 11:17:21 INFO [web-01] order 25218 completed
+2026-12-07 11:17:27 INFO [web-01] order 42384 completed
+2026-12-07 11:17:34 ERROR [web-01] request timed out after 8879 ms
+2026-12-07 11:17:44 INFO [web-02] order 68482 completed
+2026-12-07 11:18:00 INFO [web-01] health cpu=85.2% memory=69.1% response_time=476ms
+2026-12-07 11:18:06 INFO [web-02] health cpu=46.9% memory=59.6% response_time=124ms
+2026-12-07 11:18:12 INFO [db-01] health cpu=37.2% memory=69.6% response_time=111ms
+2026-12-07 11:18:31 ERROR [web-01] request timed out after 5723 ms
+2026-12-07 11:18:31 ERROR [web-01] request timed out after 5383 ms
+2026-12-07 11:18:53 INFO [web-01] order 68002 completed
+2026-12-07 11:19:00 INFO [web-01] health cpu=89.8% memory=69.0% response_time=540ms
+2026-12-07 11:19:06 INFO [web-02] health cpu=44.0% memory=59.3% response_time=116ms
+2026-12-07 11:19:12 INFO [db-01] health cpu=34.8% memory=70.2% response_time=116ms
+2026-12-07 11:19:24 ERROR [web-01] request timed out after 8995 ms
+2026-12-07 11:19:42 ERROR [web-01] request timed out after 8405 ms
+2026-12-07 11:19:48 ERROR [web-01] request timed out after 7151 ms
+2026-12-07 11:19:52 INFO [web-01] order 42986 completed
+2026-12-07 11:19:53 ERROR [web-01] request timed out after 5826 ms
+2026-12-07 11:20:00 INFO [web-01] health cpu=92.7% memory=69.7% response_time=592ms
+2026-12-07 11:20:06 INFO [web-02] health cpu=47.1% memory=59.9% response_time=134ms
+2026-12-07 11:20:12 INFO [db-01] health cpu=35.0% memory=70.4% response_time=117ms
+2026-12-07 11:20:27 INFO [web-02] order 50475 completed
+2026-12-07 11:20:30 WARNING [web-01] worker queue growing, 188 requests waiting
+2026-12-07 11:20:32 ERROR [web-01] request timed out after 7201 ms
+2026-12-07 11:20:32 ERROR [web-01] request timed out after 8692 ms
+2026-12-07 11:21:00 INFO [web-01] health cpu=88.9% memory=70.5% response_time=521ms
+2026-12-07 11:21:06 INFO [web-02] health cpu=41.1% memory=60.7% response_time=130ms
+2026-12-07 11:21:12 INFO [db-01] health cpu=32.7% memory=69.6% response_time=119ms
+2026-12-07 11:21:19 ERROR [web-01] request timed out after 5251 ms
+2026-12-07 11:21:28 INFO [web-02] order 39614 completed
+2026-12-07 11:21:31 ERROR [web-01] request timed out after 5609 ms
+2026-12-07 11:21:37 ERROR [web-01] request timed out after 5746 ms
+2026-12-07 11:21:40 INFO [web-02] order 35928 completed
+2026-12-07 11:21:45 INFO [web-02] order 23868 completed
+2026-12-07 11:21:50 ERROR [web-01] request timed out after 6121 ms
+2026-12-07 11:21:56 ERROR [web-01] request timed out after 7092 ms
+2026-12-07 11:22:00 INFO [web-01] health cpu=91.9% memory=69.4% response_time=567ms
+2026-12-07 11:22:06 INFO [web-02] health cpu=46.9% memory=59.5% response_time=110ms
+2026-12-07 11:22:12 INFO [db-01] health cpu=36.3% memory=70.8% response_time=120ms
+2026-12-07 11:22:18 ERROR [web-01] request timed out after 6798 ms
+2026-12-07 11:22:26 INFO [web-02] order 52184 completed
+2026-12-07 11:22:27 INFO [web-01] order 43515 completed
+2026-12-07 11:22:34 INFO [web-01] order 64559 completed
+2026-12-07 11:22:50 ERROR [web-01] request timed out after 7110 ms
+2026-12-07 11:23:00 INFO [web-01] health cpu=91.3% memory=70.4% response_time=557ms
+2026-12-07 11:23:06 INFO [web-02] health cpu=46.4% memory=59.9% response_time=128ms
+2026-12-07 11:23:12 INFO [db-01] health cpu=31.8% memory=70.4% response_time=126ms
+2026-12-07 11:23:18 ERROR [web-01] request timed out after 8405 ms
+2026-12-07 11:23:29 ERROR [web-01] request timed out after 8897 ms
+2026-12-07 11:23:35 INFO [web-02] order 53124 completed
+2026-12-07 11:23:37 ERROR [web-01] request timed out after 6120 ms
+2026-12-07 11:23:42 INFO [web-01] order 61623 completed
+2026-12-07 11:23:54 INFO [web-01] order 76315 completed
+2026-12-07 11:24:00 INFO [web-01] health cpu=92.0% memory=69.8% response_time=585ms
+2026-12-07 11:24:06 INFO [web-02] health cpu=46.9% memory=60.1% response_time=124ms
+2026-12-07 11:24:12 INFO [db-01] health cpu=35.7% memory=69.4% response_time=136ms
+2026-12-07 11:24:21 INFO [web-02] order 77466 completed
+2026-12-07 11:24:30 WARNING [web-01] worker queue growing, 212 requests waiting
+2026-12-07 11:24:31 INFO [web-01] order 86710 completed
+2026-12-07 11:24:39 ERROR [web-01] request timed out after 8330 ms
+2026-12-07 11:24:41 ERROR [web-01] request timed out after 7648 ms
+2026-12-07 11:24:41 ERROR [web-01] request timed out after 6824 ms
+2026-12-07 11:24:55 INFO [web-02] order 41482 completed
+2026-12-07 11:25:00 INFO [web-01] health cpu=93.6% memory=69.6% response_time=581ms
+2026-12-07 11:25:06 INFO [web-02] health cpu=48.9% memory=59.5% response_time=122ms
+2026-12-07 11:25:12 INFO [db-01] health cpu=35.3% memory=69.7% response_time=133ms
+2026-12-07 11:25:19 ERROR [web-01] request timed out after 7250 ms
+2026-12-07 11:25:27 ERROR [web-01] request timed out after 8120 ms
+2026-12-07 11:25:38 INFO [web-02] order 59126 completed
+2026-12-07 11:25:50 INFO [web-02] order 67305 completed
+2026-12-07 11:26:00 INFO [web-01] health cpu=94.0% memory=69.9% response_time=595ms
+2026-12-07 11:26:06 INFO [web-02] health cpu=46.4% memory=60.1% response_time=110ms
+2026-12-07 11:26:12 INFO [db-01] health cpu=34.6% memory=69.9% response_time=127ms
+2026-12-07 11:26:25 INFO [web-02] order 18238 completed
+2026-12-07 11:26:31 INFO [web-01] order 72427 completed
+2026-12-07 11:26:32 ERROR [web-01] request timed out after 7911 ms
+2026-12-07 11:26:41 ERROR [web-01] request timed out after 6154 ms
+2026-12-07 11:26:41 ERROR [web-01] request timed out after 6113 ms
+2026-12-07 11:26:42 INFO [web-01] order 82742 completed
+2026-12-07 11:26:43 ERROR [web-01] request timed out after 8385 ms
+2026-12-07 11:26:46 ERROR [web-01] request timed out after 7861 ms
+2026-12-07 11:27:00 INFO [web-01] health cpu=95.1% memory=70.4% response_time=610ms
+2026-12-07 11:27:06 INFO [web-02] health cpu=44.2% memory=60.2% response_time=119ms
+2026-12-07 11:27:12 INFO [db-01] health cpu=36.0% memory=69.5% response_time=123ms
+2026-12-07 11:27:18 ERROR [web-01] request timed out after 6847 ms
+2026-12-07 11:27:21 ERROR [web-01] request timed out after 7419 ms
+2026-12-07 11:27:26 ERROR [web-01] request timed out after 7066 ms
+2026-12-07 11:27:55 ERROR [web-01] request timed out after 7883 ms
+2026-12-07 11:27:56 INFO [web-02] order 43900 completed
+2026-12-07 11:27:57 CRITICAL [web-01] service stopped responding, health check failed
+2026-12-07 11:28:00 INFO [web-01] health cpu=93.0% memory=70.4% response_time=570ms
+2026-12-07 11:28:06 INFO [web-02] health cpu=46.3% memory=59.9% response_time=116ms
+2026-12-07 11:28:12 INFO [db-01] health cpu=35.4% memory=70.6% response_time=116ms
+2026-12-07 11:28:25 INFO [web-02] order 95550 completed
+2026-12-07 11:28:30 WARNING [web-01] worker queue growing, 236 requests waiting
+2026-12-07 11:28:40 ERROR [web-01] request timed out after 6446 ms
+2026-12-07 11:28:42 ERROR [web-01] request timed out after 8211 ms
+2026-12-07 11:28:42 INFO [web-01] order 82831 completed
+2026-12-07 11:28:44 ERROR [web-01] request timed out after 6300 ms
+2026-12-07 11:28:50 INFO [web-02] order 49880 completed
+2026-12-07 11:29:00 INFO [web-01] health cpu=96.9% memory=70.1% response_time=643ms
+2026-12-07 11:29:06 INFO [web-02] health cpu=43.7% memory=60.4% response_time=117ms
+2026-12-07 11:29:12 INFO [db-01] health cpu=37.6% memory=70.9% response_time=132ms
+2026-12-07 11:29:21 INFO [web-01] order 66229 completed
+2026-12-07 11:29:31 ERROR [web-01] request timed out after 8787 ms
+2026-12-07 11:29:35 ERROR [web-01] request timed out after 8483 ms
+2026-12-07 11:29:36 ERROR [web-01] request timed out after 5128 ms
+2026-12-07 11:29:41 INFO [web-02] order 70142 completed
+2026-12-07 11:29:41 ERROR [web-01] request timed out after 6822 ms
+2026-12-07 11:29:47 ERROR [web-01] request timed out after 5651 ms
+2026-12-07 11:29:53 INFO [web-01] order 64887 completed

@@ -1,0 +1,61 @@
+- 1136390706 2006.01.04 R24-M0-N8-C:J15-U01 2006-01-04-08.05.06.000000 R24-M0-N8-C:J15-U01 RAS KERNEL INFO instruction cache parity error corrected
+- 1136391003 2006.01.04 R17-M1-N8-C:J09-U01 2006-01-04-08.10.03.408362 R17-M1-N8-C:J09-U01 RAS KERNEL INFO instruction cache parity error corrected
+- 1136391021 2006.01.04 R10-M0-ND-C:J12-U11 2006-01-04-08.10.21.520901 R10-M0-ND-C:J12-U11 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 12248 seconds
+- 1136391037 2006.01.04 R54-M1-N0-C:J08-U11 2006-01-04-08.10.37.219135 R54-M1-N0-C:J08-U11 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 9 over 23012 seconds
+- 1136391201 2006.01.04 R17-M0-N1-C:J02-U01 2006-01-04-08.13.21.825188 R17-M0-N1-C:J02-U01 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 19057 seconds
+- 1136391209 2006.01.04 R52-M1-NE-C:J09-U01 2006-01-04-08.13.29.673858 R52-M1-NE-C:J09-U01 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 25 over 29397 seconds
+- 1136391235 2006.01.04 R50-M0-N4-C:J05-U11 2006-01-04-08.13.55.600520 R50-M0-N4-C:J05-U11 RAS KERNEL INFO instruction cache parity error corrected
+- 1136391293 2006.01.04 R31-M1-NF-C:J12-U11 2006-01-04-08.14.53.230274 R31-M1-NF-C:J12-U11 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 20354 seconds
+- 1136391505 2006.01.04 R25-M0-N7-C:J13-U11 2006-01-04-08.18.25.482589 R25-M0-N7-C:J13-U11 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 29473 seconds
+- 1136391597 2006.01.04 R24-M0-N8-C:J14-U01 2006-01-04-08.19.57.337511 R24-M0-N8-C:J14-U01 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 17268 seconds
+- 1136391688 2006.01.04 R31-M0-NC-C:J12-U11 2006-01-04-08.21.28.831996 R31-M0-NC-C:J12-U11 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 9711 seconds
+- 1136391768 2006.01.04 R26-M0-N3-C:J13-U01 2006-01-04-08.22.48.648124 R26-M0-N3-C:J13-U01 RAS KERNEL INFO instruction cache parity error corrected
+- 1136391779 2006.01.04 R40-M0-N2-C:J10-U01 2006-01-04-08.22.59.260062 R40-M0-N2-C:J10-U01 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 26667 seconds
+- 1136391901 2006.01.04 R55-M0-N9-C:J08-U11 2006-01-04-08.25.01.666462 R55-M0-N9-C:J08-U11 RAS KERNEL INFO instruction cache parity error corrected
+- 1136391928 2006.01.04 R66-M0-ND-C:J10-U01 2006-01-04-08.25.28.332598 R66-M0-ND-C:J10-U01 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 3732 seconds
+- 1136391941 2006.01.04 R15-M0-NA-C:J14-U01 2006-01-04-08.25.41.150280 R15-M0-NA-C:J14-U01 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 23764 seconds
+- 1136391942 2006.01.04 R70-M0-N7-C:J17-U11 2006-01-04-08.25.42.840274 R70-M0-N7-C:J17-U11 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 15373 seconds
+- 1136391976 2006.01.04 R31-M0-N8-C:J13-U01 2006-01-04-08.26.16.599545 R31-M0-N8-C:J13-U01 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 32 over 9560 seconds
+- 1136392065 2006.01.04 R36-M1-N1-C:J17-U11 2006-01-04-08.27.45.815789 R36-M1-N1-C:J17-U11 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 4524 seconds
+- 1136392069 2006.01.04 R44-M1-NC-C:J09-U11 2006-01-04-08.27.49.059949 R44-M1-NC-C:J09-U11 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 18662 seconds
+- 1136392070 2006.01.04 R56-M0-N2-C:J07-U01 2006-01-04-08.27.50.478507 R56-M0-N2-C:J07-U01 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 14 over 21978 seconds
+- 1136392074 2006.01.04 R67-M1-N7-C:J15-U01 2006-01-04-08.27.54.902286 R67-M1-N7-C:J15-U01 RAS KERNEL INFO instruction cache parity error corrected
+- 1136392079 2006.01.04 R52-M1-N1-C:J04-U11 2006-01-04-08.27.59.805312 R52-M1-N1-C:J04-U11 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 23183 seconds
+- 1136392079 2006.01.04 R31-M1-N3-C:J09-U01 2006-01-04-08.27.59.968100 R31-M1-N3-C:J09-U01 RAS KERNEL INFO instruction cache parity error corrected
+- 1136392103 2006.01.04 R77-M0-NC-C:J16-U11 2006-01-04-08.28.23.159601 R77-M0-NC-C:J16-U11 RAS KERNEL INFO instruction cache parity error corrected
+- 1136392237 2006.01.04 R13-M1-NF-C:J02-U11 2006-01-04-08.30.37.462107 R13-M1-NF-C:J02-U11 RAS KERNEL INFO instruction cache parity error corrected
+- 1136392266 2006.01.04 R33-M0-N8-C:J04-U01 2006-01-04-08.31.06.323970 R33-M0-N8-C:J04-U01 RAS KERNEL INFO instruction cache parity error corrected
+- 1136392343 2006.01.04 R76-M0-N0-C:J17-U11 2006-01-04-08.32.23.030246 R76-M0-N0-C:J17-U11 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 25 over 10294 seconds
+- 1136392350 2006.01.04 R24-M1-N8-C:J03-U01 2006-01-04-08.32.30.292380 R24-M1-N8-C:J03-U01 RAS KERNEL INFO instruction cache parity error corrected
+- 1136392396 2006.01.04 R37-M0-NF-C:J14-U11 2006-01-04-08.33.16.975208 R37-M0-NF-C:J14-U11 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 7922 seconds
+- 1136392442 2006.01.04 R14-M1-NB-C:J09-U11 2006-01-04-08.34.02.761155 R14-M1-NB-C:J09-U11 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 14 over 20494 seconds
+- 1136392512 2006.01.04 R10-M1-N4-C:J11-U11 2006-01-04-08.35.12.452889 R10-M1-N4-C:J11-U11 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 18425 seconds
+- 1136392528 2006.01.04 R70-M1-N9-C:J04-U01 2006-01-04-08.35.28.365818 R70-M1-N9-C:J04-U01 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 29117 seconds
+- 1136392573 2006.01.04 R07-M0-N8-C:J05-U01 2006-01-04-08.36.13.613603 R07-M0-N8-C:J05-U01 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 9930 seconds
+- 1136392721 2006.01.04 R34-M1-NF-C:J09-U11 2006-01-04-08.38.41.342018 R34-M1-NF-C:J09-U11 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 29653 seconds
+- 1136392793 2006.01.04 R55-M1-N3-C:J17-U11 2006-01-04-08.39.53.551609 R55-M1-N3-C:J17-U11 RAS KERNEL INFO instruction cache parity error corrected
+- 1136392798 2006.01.04 R16-M1-N2-C:J07-U01 2006-01-04-08.39.58.279331 R16-M1-N2-C:J07-U01 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 1302 seconds
+- 1136392822 2006.01.04 R13-M1-N7-C:J16-U11 2006-01-04-08.40.22.576609 R13-M1-N7-C:J16-U11 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 14405 seconds
+- 1136392864 2006.01.04 R75-M0-N4-C:J02-U01 2006-01-04-08.41.04.332027 R75-M0-N4-C:J02-U01 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 17655 seconds
+- 1136392895 2006.01.04 R64-M0-N1-C:J16-U01 2006-01-04-08.41.35.251345 R64-M0-N1-C:J16-U01 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 9215 seconds
+- 1136393041 2006.01.04 R12-M1-N5-C:J08-U11 2006-01-04-08.44.01.471170 R12-M1-N5-C:J08-U11 RAS KERNEL INFO instruction cache parity error corrected
+- 1136393105 2006.01.04 R26-M1-N4-C:J02-U01 2006-01-04-08.45.05.185763 R26-M1-N4-C:J02-U01 RAS KERNEL INFO instruction cache parity error corrected
+- 1136393141 2006.01.04 R33-M1-N0-C:J02-U11 2006-01-04-08.45.41.580967 R33-M1-N0-C:J02-U11 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 8892 seconds
+- 1136393262 2006.01.04 R03-M0-N1-C:J05-U11 2006-01-04-08.47.42.417332 R03-M0-N1-C:J05-U11 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 1313 seconds
+- 1136393308 2006.01.04 R31-M1-NC-C:J14-U11 2006-01-04-08.48.28.029251 R31-M1-NC-C:J14-U11 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 27 over 10624 seconds
+- 1136393329 2006.01.04 R11-M1-N2-C:J03-U11 2006-01-04-08.48.49.743520 R11-M1-N2-C:J03-U11 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 9725 seconds
+- 1136393337 2006.01.04 R22-M1-N3-C:J03-U11 2006-01-04-08.48.57.262487 R22-M1-N3-C:J03-U11 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 17790 seconds
+- 1136393368 2006.01.04 R55-M0-N3-C:J09-U11 2006-01-04-08.49.28.266951 R55-M0-N3-C:J09-U11 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 12 over 11466 seconds
+- 1136393422 2006.01.04 R62-M0-N7-C:J04-U01 2006-01-04-08.50.22.028552 R62-M0-N7-C:J04-U01 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 4761 seconds
+- 1136393426 2006.01.04 R30-M1-N9-C:J09-U11 2006-01-04-08.50.26.312331 R30-M1-N9-C:J09-U11 RAS KERNEL INFO 1 ddr error(s) detected and corrected on rank 0, symbol 16 over 18237 seconds
+- 1136393442 2006.01.04 R24-M1-N4-C:J15-U11 2006-01-04-08.50.42.608753 R24-M1-N4-C:J15-U11 RAS KERNEL INFO instruction cache parity error corrected
+- 1136393447 2006.01.04 R26-M1-ND-C:J08-U11 2006-01-04-08.50.47.067409 R26-M1-ND-C:J08-U11 RAS KERNEL INFO total of 1 ddr error(s) detected and corrected over 3421 seconds
+- 1136393490 2006.01.04 R17-M1-N6-C:J04-U01 2006-01-04-08.51.30.253126 R17-M1-N6-C:J04-U01 RAS KERNEL INFO instruction cache parity error corrected
+- 1136393525 2006.01.04 R14-M0-N0-C:J12-U11 2006-01-04-08.52.05.554500 R14-M0-N0-C:J12-U11 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 20771 seconds
+- 1136393532 2006.01.04 R46-M0-N3-C:J11-U01 2006-01-04-08.52.12.945915 R46-M0-N3-C:J11-U01 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 19457 seconds
+- 1136393668 2006.01.04 R66-M1-N3-C:J17-U11 2006-01-04-08.54.28.458933 R66-M1-N3-C:J17-U11 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 6645 seconds
+- 1136393703 2006.01.04 R57-M1-N4-C:J06-U01 2006-01-04-08.55.03.056286 R57-M1-N4-C:J06-U01 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 25844 seconds
+- 1136393725 2006.01.04 R71-M0-NC-C:J10-U01 2006-01-04-08.55.25.493546 R71-M0-NC-C:J10-U01 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 28711 seconds
+- 1136393787 2006.01.04 R34-M1-NA-C:J08-U11 2006-01-04-08.56.27.446631 R34-M1-NA-C:J08-U11 RAS KERNEL INFO 1 torus receiver x+ input pipe error(s) (dcr 0x02ec) detected and corrected over 29375 seconds
+- 1136393804 2006.01.04 R52-M0-N1-C:J08-U11 2006-01-04-08.56.44.140270 R52-M0-N1-C:J08-U11 RAS KERNEL INFO 1 tree receiver 2 in re-synch state event(s) (dcr 0x019a) detected over 24594 seconds
+- 1136393951 2006.01.04 R07-M1-N3-C:J14-U01 2006-01-04-08.59.11.321690 R07-M1-N3-C:J14-U01 RAS KERNEL INFO instruction cache parity error corrected

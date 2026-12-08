@@ -1,7 +1,6 @@
 # System B: vector database and LLM agent (BGL)
 
-The database stores 696 past incidents. For an incident, the agent finds similar earlier ones, counts what happened
-after them, and Claude explains it. A code check removes any claim whose numbers, node names or citations are not in the evidence.
+Gemini gets a goal and a set of tools and decides which to call. One tool searches a database of 696 past incidents. A code check removes any claim whose numbers, node names or citations are not in the evidence.
 
 ## 1. Set up (Python 3.11 or newer)
 
@@ -38,21 +37,20 @@ The first run downloads the embedding model (about 80 MB). There is nothing to t
 ## 4. Try the agent without an LLM
 
 ```bash
-python -m logpulse.advise.agent A-0500 --no-llm
+python -m logpulse.agents.analyst data/samples/demo/7_synthetic_server_cpu_failure.log --limit "cpu above 80" --no-llm
 ```
 
-## 5. Connect Claude
+## 5. Connect Gemini
 
-Either sign in with the Anthropic CLI (`ant auth login`, needs a Claude Console account), or create a file named `.env`
-in the project folder with `ANTHROPIC_API_KEY=your-key`. Git ignores `.env`. Never put the key in code.
-API use is billed separately from a Claude subscription. Incident log lines are sent to the API.
+Create a key at https://aistudio.google.com, then a file named `.env` in the project folder with `GEMINI_API_KEY=your-key`.
+Git ignores `.env`. Never put the key in code. Incident log lines are sent to Google, which may use free-tier requests to
+improve its products. That is fine for this public dataset, but not for private logs.
 
 ```bash
-python -m logpulse.advise.agent A-0500
-python -m logpulse.advise.agent A-0500 --question "Has this happened before?"
-python -m logpulse.advise.agent --question "Which incidents had memory errors?"
+python -m logpulse.agents.analyst data/samples/demo/7_synthetic_server_cpu_failure.log
+python -m logpulse.agents.analyst data/samples/demo/6_synthetic_server_cpu_rising.log --ask "My CPU crashes above 80%. Any early warnings?"
 ```
-If the API cannot be used, the agent says why and shows the rule-based text. Set `LOGPULSE_MODEL` to use another Claude model.
+If the API cannot be used, the agent says why and runs the tools in a fixed order. It tries four Gemini models in turn, starting with `gemini-3.5-flash-lite`; set `LOGPULSE_MODEL` (comma-separated) to change them.
 
 ## 6. Write the semantic scores and check
 
@@ -68,7 +66,7 @@ Do not present it as failure prediction. Both checks have `--final` for days 90+
 ## 7. Send back to System C
 
 Push the code changes on branch `llm-agent`, and share `data/scores/semantic_bgl.parquet` directly (git ignores it).
-The dashboard calls `logpulse.advise.agent.ask(incident_id, question)`.
+The dashboard calls `logpulse.agents.analyst.stream(box, question)`. BGL logs also need `models/forest_bgl.joblib` (git ignores it).
 
 ## Where things are
 | File | Job |
@@ -76,6 +74,7 @@ The dashboard calls `logpulse.advise.agent.ask(incident_id, question)`.
 | `advise/store.py` | Vector database: build, search. Only incidents whose outcome was already known are returned for an incident |
 | `advise/risk.py` | High / Medium / Low from counting similar incidents |
 | `advise/rules.py` | Suggested next steps (written by hand) |
-| `advise/llm.py` | Prompt and Claude call |
-| `advise/checks.py` | Evidence IDs and the claim check |
-| `advise/agent.py` | LangGraph flow and command line |
+| `advise/llm.py` | One Gemini turn with tools |
+| `advise/checks.py` | The Skeptic: checks every claim |
+| `agents/tools.py` | The 12 tools |
+| `agents/analyst.py` | The agents, LangGraph flow and command line |

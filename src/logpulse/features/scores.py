@@ -16,6 +16,11 @@ SCORES = ROOT / "data" / "scores"
 KEYS = ["window_start", "node_group"]
 
 
+def to_unit(raw: np.ndarray, reference: np.ndarray) -> np.ndarray:
+    """Share of reference windows that were at most this unusual."""
+    return np.searchsorted(np.sort(reference), raw, side="right") / max(len(reference), 1)
+
+
 def save_scores(df: pd.DataFrame, detector: str, extra: list[str] = (), out_dir: Path = SCORES) -> Path:
     if not df.score.between(0, 1).all():
         raise ValueError("scores must be between 0 and 1, without missing values")

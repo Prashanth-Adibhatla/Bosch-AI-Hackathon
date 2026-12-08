@@ -1,12 +1,14 @@
 """Vector database of past BGL incidents (Chroma, stored in data/vectordb).
 
     python -m logpulse.advise.store              # build or rebuild it
+    python -m logpulse.advise.store --show A-0525
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 
 from logpulse.parse.pipeline import PROCESSED, ROOT
 
@@ -73,5 +75,27 @@ def similar(col, text: str, at: int | None = None, k: int = 10) -> list[dict]:
             for i, d, m in zip(r["ids"][0], r["distances"][0], r["metadatas"][0])]
 
 
+def show(incident_id: str) -> None:
+    """Print one stored record and its nearest neighbours, for explaining the database."""
+    col = collection()
+    r = col.get(ids=[incident_id], include=["documents", "metadatas", "embeddings"])
+    if not r["ids"]:
+        raise SystemExit(f"No incident {incident_id} in the database")
+    v, m = r["embeddings"][0], r["metadatas"][0]
+    print(f"Collection: {NAME}, {col.count()} incidents\n")
+    print(f"ID:        {incident_id}\nOutcome:   {m['outcome']}\nKnown at:  {datetime.fromtimestamp(m['known_at'], timezone.utc):%d %b %Y, %H:%M} UTC")
+    print("Text:\n  " + r["documents"][0].replace("\n", "\n  "))
+    print(f"Vector:    {len(v)} numbers, starting with {[round(float(x), 3) for x in v[:6]]}\n\nMost similar earlier incidents:")
+    signal = epoch(load_history()[incident_id]["incident"]["first_signal_at"])
+    for n in similar(col, r["documents"][0], signal, k=5):
+        print(f"  {n['anomaly_id']}  similarity {n['similarity']:.3f}  {n['outcome']}")
+
+
 if __name__ == "__main__":
-    print(f"{build().count()} incidents stored in {DB}")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--show", metavar="ID", help="print a stored incident instead of building")
+    shown = ap.parse_args().show
+    if shown:
+        show(shown)
+    else:
+        print(f"{build().count()} incidents stored in {DB}")

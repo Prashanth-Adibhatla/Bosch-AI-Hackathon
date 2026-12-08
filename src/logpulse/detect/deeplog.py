@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from logpulse.features import windows
-from logpulse.features.scores import save_scores
+from logpulse.features.scores import save_scores, to_unit
 from logpulse.parse.pipeline import PROCESSED, ROOT
 
 PAD, UNK = 0, 1
@@ -75,11 +75,6 @@ def window_scores(surprise: np.ndarray, miss: np.ndarray, seq: Sequences) -> pd.
     out["events"] = df.groupby(key).size()
     out["day"] = df.groupby(key).day.min()
     return out.reset_index()
-
-
-def to_unit(raw: np.ndarray, reference: np.ndarray) -> np.ndarray:
-    """Share of reference windows that were at most this surprising."""
-    return np.searchsorted(np.sort(reference), raw, side="right") / max(len(reference), 1)
 
 
 def network(n_tokens: int, emb: int, hidden: int, layers: int):

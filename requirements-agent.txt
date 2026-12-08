@@ -1,4 +1,4 @@
 # System B: vector database and LLM agent. Install after requirements.txt.
 chromadb>=1.0
-anthropic>=1.0
+google-genai>=3.0
 python-dotenv>=1.0
