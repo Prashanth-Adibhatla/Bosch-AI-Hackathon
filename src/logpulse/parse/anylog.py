@@ -12,15 +12,18 @@ import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
+from pathlib import Path
 
 import pandas as pd
 
 from . import bgl, openstack
 from .known import TemplateIndex, known_messages
 from .pipeline import ERROR_LEVELS, PROCESSED
-from .templates import TemplateExtractor, normalise
+from .templates import TemplateExtractor, mask, normalise
 
 MAX_LINES = 200_000
+OPENSTACK_KNOWN = Path(__file__).with_name("openstack_known.json")      # written by eval/openstack_known.py
+IDS = ["request_id", "instance_id", "http_status"]                     # OpenStack only, empty for other formats
 LEVELS = {"WARN": "WARNING", "ERR": "ERROR", "CRIT": "CRITICAL", "EMERG": "CRITICAL", "ALERT": "CRITICAL", "PANIC": "CRITICAL", "NOTICE": "INFO"}
 TIME_RES = [
     re.compile(r"(?P<iso>\d{4}[-/]\d\d[-/]\d\d[T ]\d\d:\d\d(?::\d\d(?:[.,]\d{1,9})?)?)\s?(?P<tz>Z|[+-]\d\d:?\d\d)?(?!\d)"),
@@ -51,11 +54,20 @@ class BadInput(ValueError):
 class Log:
     name: str
     kind: str                      # bgl, openstack, json, csv or text
-    events: pd.DataFrame           # line_no, ts, component, level, is_error, message, template_id, template
+    events: pd.DataFrame           # line_no, ts, component, node, level, is_error, message, template_id, template, and IDS
     metrics: pd.DataFrame          # ts, metric, component, value, line_no
-    lines: int
+    lines: int                     # without blank lines and the CSV header
     failed: int
     new_templates: set[str] = field(default_factory=set)      # BGL only: never seen before this log started
+    merged: int = 0                # traceback or wrapped lines counted as part of the line above
+    blank: int = 0
+    header: int = 0                # 1 for CSV
+
+    @property
+    def line_counts(self) -> dict[str, int]:
+        """Every line of the file falls into exactly one group."""
+        out = {"read": self.lines - self.failed - self.merged, "merged into the line above": self.merged, "blank": self.blank, "not readable": self.failed}
+        return {"total": sum(out.values()) + self.header} | out | ({"header": 1} if self.header else {})
 
     @property
     def start(self):
@@ -123,12 +135,13 @@ def level_name(x: str) -> str:
 
 
 def read_text(lines):
-    events, metrics, failed = [], [], 0
+    events, metrics, failed, merged = [], [], 0, 0
     for no, line in lines:
         t = find_time(line)
         if t is None:
             if events:                       # a traceback or wrapped line belongs to the event above it
                 events[-1]["message"] = (events[-1]["message"] + " " + line.strip())[:2000]
+                merged += 1
             else:
                 failed += 1
             continue
@@ -142,7 +155,7 @@ def read_text(lines):
         message = normalise(rest[c.end():] if c else rest)
         events.append({"line_no": no, "ts": ts, "component": component, "level": level, "message": message})
         metrics += [{"ts": ts, "metric": k, "component": component, "value": v, "line_no": no} for k, v in message_metrics(message).items()]
-    return events, metrics, failed
+    return events, metrics, failed, merged
 
 
 def pick(d: dict, *names):
@@ -192,7 +205,7 @@ def read_records(rows):
             continue
         events += [r[0]] if r[0] else []
         metrics += r[1]
-    return events, metrics, failed
+    return events, metrics, failed, 0
 
 
 def read_bgl(lines):
@@ -206,11 +219,11 @@ def read_bgl(lines):
         ts, message = pd.Timestamp(e["ts_us"], unit="us", tz="UTC"), normalise(e["message"])
         events.append({"line_no": no, "ts": ts, "component": e["node_group"], "node": e["node"], "level": e["level"], "message": message})
         metrics += [{"ts": ts, "metric": k, "component": e["node_group"], "value": v, "line_no": no} for k, v in message_metrics(message, pairs=False).items()]
-    return events, metrics, failed
+    return events, metrics, failed, 0
 
 
 def read_openstack(lines):
-    events, metrics, failed = [], [], 0
+    events, metrics, failed, merged = [], [], 0, 0
     for no, line in lines:
         p = openstack.parse_line(line)
         if p is None:
@@ -219,11 +232,23 @@ def read_openstack(lines):
         e = p[0]
         ts = pd.Timestamp(e["ts_us"], unit="us", tz="UTC")
         if e["is_continuation"] and events and events[-1]["is_continuation"]:
-            continue                         # one traceback counts once
-        events.append({"line_no": no, "ts": ts, "component": e["service"], "level": e["level"], "message": normalise(e["message"]), "is_continuation": e["is_continuation"]})
+            merged += 1                      # one traceback counts once
+            continue
+        events.append({"line_no": no, "ts": ts, "component": e["service"], "level": e["level"], "message": normalise(e["message"]), "is_continuation": e["is_continuation"]} | {k: e[k] for k in IDS})
         values = {"response_time_ms": e["response_time_s"] and e["response_time_s"] * 1000, f"{e['operation']}_time_s": e["operation_s"]}
         metrics += [{"ts": ts, "metric": k, "component": e["service"], "value": v, "line_no": no} for k, v in values.items() if v is not None]
-    return events, metrics, failed
+    return events, metrics, failed, merged
+
+
+@lru_cache(1)
+def openstack_routine() -> frozenset[str]:
+    """Masked messages of a fault-free OpenStack run. A reference of normal operation, not an earlier history."""
+    return frozenset(json.loads(OPENSTACK_KNOWN.read_text(encoding="utf-8")))
+
+
+def not_routine(messages: pd.Series) -> pd.Series:
+    """OpenStack messages that are missing from the routine list."""
+    return ~messages.map({m: mask(m) in openstack_routine() for m in messages.unique()}).astype(bool)
 
 
 @lru_cache(1)
@@ -233,7 +258,8 @@ def bgl_templates() -> tuple[TemplateIndex, dict[str, str], pd.Series]:
 
 
 def read(text: str, name: str = "input") -> Log:
-    lines = [(i, x.rstrip("\r")) for i, x in enumerate(text.lstrip("\ufeff").split("\n"), 1) if x.strip()]
+    everything = text.lstrip("\ufeff").removesuffix("\n").split("\n")
+    lines = [(i, x.rstrip("\r")) for i, x in enumerate(everything, 1) if x.strip()]
     if not lines:
         raise BadInput("The log is empty.")
     if len(lines) > MAX_LINES:
@@ -258,17 +284,19 @@ def read(text: str, name: str = "input") -> Log:
         except (pd.errors.ParserError, ValueError) as e:
             raise BadInput(f"The CSV file could not be read: {e}") from e
         kind, parts = "csv", read_records(zip(range(2, len(d) + 2), d.to_dict("records")))
+        parts = (*parts[:3], len(lines) - 1 - len(d))       # a quoted field may run over several lines
     else:
         kind, parts = "text", read_text(lines)
-    events, metrics, failed = parts
+    events, metrics, failed, merged = parts
     if not events and not metrics:
         raise BadInput("No line has a timestamp I can read. Supported: BGL, OpenStack, JSON lines, CSV with a time column, or text lines with a timestamp.")
 
-    ev = pd.DataFrame(events, columns=["line_no", "ts", "component", "node", "level", "message"])
+    ev = pd.DataFrame(events, columns=["line_no", "ts", "component", "node", "level", "message", *IDS])
     ev["node"] = ev.node.astype(object).fillna(ev.component)
     ev["ts"] = pd.to_datetime(ev.ts, utc=True)
     ev = ev.sort_values("ts", kind="stable").reset_index(drop=True)
     ev["is_error"] = ev.level.isin(ERROR_LEVELS)
+    ev["http_status"] = ev.http_status.astype(float)
     fresh: set[str] = set()
     if kind == "bgl":
         index, texts, first_seen = bgl_templates()
@@ -284,6 +312,8 @@ def read(text: str, name: str = "input") -> Log:
         ev["template_id"], ev["template"] = [f"T{i}" for i in ids], [texts[i] for i in ids]
     mt = pd.DataFrame(metrics, columns=["ts", "metric", "component", "value", "line_no"])
     mt["ts"] = pd.to_datetime(mt.ts, utc=True)
+    mt["value"] = mt.value.astype(float)
     if len(mt):
         mt = mt[mt.groupby("metric").value.transform("size") >= 3].sort_values("ts", kind="stable").reset_index(drop=True)
-    return Log(name, kind, ev, mt, len(lines) - (kind == "csv"), failed, fresh)
+    header = int(kind == "csv")
+    return Log(name, kind, ev, mt, len(lines) - header, failed, fresh, merged, len(everything) - len(lines), header)

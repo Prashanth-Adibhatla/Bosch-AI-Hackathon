@@ -9,7 +9,9 @@ from __future__ import annotations
 import json
 import re
 
-TOKEN = re.compile(r"\bR\d\d(?:-[A-Z0-9:]+)*|\b[A-Z]-\d{4}\b|\d+(?:[.,:]\d+)*")
+UUID = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
+SHORT_ID = r"(?=[0-9]*[a-f])(?=[a-f]*[0-9])[0-9a-f]{8}"                 # the first part of a UUID, as people write it
+TOKEN = re.compile(rf"\b(?:{UUID}|{SHORT_ID})\b|" r"\bR\d\d(?:-[A-Z0-9:]+)*|\b[A-Z]-\d{4}\b|\d+(?:[.,:]\d+)*")
 NUMBER = re.compile(r"\d+(\.\d+)?")
 
 
@@ -25,6 +27,8 @@ def tokens(text: str) -> set[str]:
 def supported(t: str, have: set[str], known: str) -> bool:
     if t in have or (t.startswith("R") and t in known):           # names may be shortened to their rack or midplane
         return True
+    if re.fullmatch(SHORT_ID, t):
+        return any(h.startswith(t + "-") for h in have)
     if ":" in t:
         return any(h.startswith(t + ":") for h in have)           # 16:40 for 16:40:11
     if not NUMBER.fullmatch(t):
@@ -51,7 +55,7 @@ def verify(claims: list[dict], evidence: dict[str, dict], names: set[str] = froz
         reason = ("cites nothing" if not cited else f"unknown evidence: {', '.join(unknown)}" if unknown else
                   f"not in the cited evidence: {', '.join(sorted(set(missing)))}" if missing else
                   "a next step must come from suggest_actions" if c["kind"] == "next_step" and "suggest_actions" not in tools else
-                  "an early warning must come from check_limit or find_new_messages" if c["kind"] == "early_warning" and not tools & {"check_limit", "find_new_messages"} else
+                  "an early warning must come from check_limit, find_new_messages or find_stuck_operations" if c["kind"] == "early_warning" and not tools & {"check_limit", "find_new_messages", "find_stuck_operations"} else
                   "the matches with earlier incidents are weak: say 'weak', and do not call them the same kind of problem" if weak and "weak" not in said.lower() else None)
         (dropped if reason else kept).append(c | ({"reason": reason} if reason else {}))
     return kept, dropped

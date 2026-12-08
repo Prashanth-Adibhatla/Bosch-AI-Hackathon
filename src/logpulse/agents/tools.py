@@ -14,9 +14,10 @@ import pandas as pd
 from logpulse.advise import store
 from logpulse.advise.risk import assess
 from logpulse.advise.rules import suggest
-from logpulse.detect import forest, threshold
+from logpulse.detect import forest, service, threshold
 from logpulse.detect.noise_filter import incidents as runs
-from logpulse.parse.anylog import Log, bgl_templates
+from logpulse.detect.stuck import MIN_HISTORY, stuck
+from logpulse.parse.anylog import Log, bgl_templates, not_routine
 
 MIN_SIMILARITY, CLOSE = 0.35, 0.7   # set by hand: no match below the first, the same kind of problem above the second
 STEPS = ["10s", "1min", "5min", "15min", "1h", "6h", "1D"]
@@ -47,6 +48,8 @@ class Toolbox:
         self.anomalies: dict[str, dict] = {}
         self._found: dict = {}               # level and reason, from tools only; decides the final class
         self.limits: dict = {}               # the user's limits and their results
+        self.stuck: list[dict] = []          # operations that hung, from find_stuck_operations
+        self.response: dict = {}             # component -> minutes and slow periods, for the chart
         self.evidence: dict[str, dict] = {}  # E1, E2, ...: every tool call with its result
         span = log.end - log.start
         self.step = next((s for s in STEPS if span / pd.Timedelta(s) <= 300), STEPS[-1])
@@ -62,6 +65,16 @@ class Toolbox:
                 "message_types": int(ev.template_id.nunique()),
                 "metrics": {m: {"values": len(g), "lowest": number(g.value.min()), "highest": number(g.value.max()), "latest": number(g.value.iloc[-1])}
                             for m, g in mt.groupby("metric")}}
+
+    def service_health(self) -> pd.DataFrame:
+        """Per component, for the dashboard."""
+        ev, mt = self.log.events, self.log.metrics
+        g = ev.groupby("component")
+        out = pd.DataFrame({"lines": g.size(), "errors": g.is_error.sum()})
+        out["error_share"] = out.errors / out.lines
+        out["p95_response_ms"] = mt[mt.metric == "response_time_ms"].groupby("component").value.quantile(0.95)
+        out["http_5xx"] = (ev.http_status >= 500).groupby(ev.component).sum().where(g.http_status.count() > 0)     # empty where no status is logged
+        return out.sort_values(["errors", "lines"], ascending=False)
 
     def get_top_messages(self, level: str = "any", component: str = "any", limit: int = 8) -> dict:
         ev = self._filter(component)
@@ -82,15 +95,22 @@ class Toolbox:
         if self.log.kind == "bgl":
             method, rows = "Random Forest trained on past BGL failures", self._forest()
         else:
-            method, rows = "statistical check against the earlier part of this log (no trained model for this format)", self._statistics()
+            method, rows = "statistical check against the earlier part of this log (no trained model for this format)", self._statistics() + self._service()
+            self._judge_busy(rows)
         for k, a in enumerate(sorted(rows, key=lambda a: a["start"]), 1):
             a["id"] = f"A{k}"
             self.anomalies[a["id"]] = a
-            self._find(a["id"], a["level"], f"{a['id']}: {a['why']}", a["start"])
-        shown = sorted(self.anomalies.values(), key=lambda a: -a["score"])[:8]
-        return {"method": method, "anomalies_found": len(rows), "anomalies": [
-            {"id": a["id"], "level": a["level"], "score": number(a["score"]), "first_component": a["component"], "components_affected": len(a["components"]),
+            self._find(a["id"], a["level"], f"{a['id']}: {a['why']}", a["start"] if a["known_at"] is None else a["known_at"])
+        shown = self.ranked()[:8]
+        real = {} if self.log.kind == "bgl" else {"real_problems": sum(a["level"] != "Normal" for a in rows), "meaning_of_normal": "shown for information: unusual, but not enough for an alarm"}
+        more = lambda a: {} if a["kind"] is None else {"kind": a["kind"]} | ({"known_at": when(a["known_at"])} if a["known_at"] is not None else {})
+        return {"method": method, "anomalies_found": len(rows)} | real | {"anomalies": [more(a) | {
+            "id": a["id"], "level": a["level"], "score": number(a["score"]), "first_component": a["component"], "components_affected": len(a["components"]),
              "from": when(a["start"]), "to": when(a["end"]), "error_lines": a["errors"], "why": a["why"], "main_messages": a["messages"][:3]} for a in shown]}
+
+    def ranked(self) -> list[dict]:
+        """Worst first. Those without an alarm always come last."""
+        return sorted(self.anomalies.values(), key=lambda a: (-WORST[a["level"]], -a["score"]))
 
     def _forest(self) -> list[dict]:
         ev = self.log.events.rename(columns={"component": "node_group"})
@@ -138,23 +158,55 @@ class Toolbox:
             lead = (errors if len(errors) else part).sort_values("z", ascending=False).iloc[0]
             bad = len(errors) > 0 and (errors["count"].sum() >= 10 or errors.comp.nunique() > 1)
             table.append(self._anomaly(part.t.min(), part.t.max() + step, list(dict.fromkeys(part.comp)), part.iloc[0].comp, float(min(lead.z / 10, 1)), "Critical" if bad else "Suspicious",
-                                       f"{lead['count']} {lead.kind} in {self.step} on {lead.comp}, usually {lead.usual:g}"))
+                                       f"{lead['count']} {lead.kind} in {self.step} on {lead.comp}, usually {lead.usual:g}", kind="errors" if len(errors) else "busy"))
         return table
 
-    def _anomaly(self, start, end, components, first, score, level, why, peak_row=None) -> dict:
+    def _service(self) -> list[dict]:
+        """Log lines that almost stop, and slow responses, per component."""
+        ev, mt, out = self.log.events, self.log.metrics, []
+        for comp, g in ev.groupby("component"):
+            for d in service.traffic_drops(g.ts, self.log.start, self.log.end):
+                out.append(self._anomaly(d["start"], d["end"], [comp], comp, 1.0, "Critical",
+                                         f"log lines from {comp} almost stopped: {d['lines']} lines in {service.DROP_MINUTES} minutes, usually about {number(d['usual'])} a minute"
+                                         + ("" if d["recovered"] else ", and they did not recover before the log ends"), kind="traffic_drop", known_at=d["known_at"]))
+        self.response = {}
+        for comp, g in mt[mt.metric == "response_time_ms"].groupby("component"):
+            table = service.response_times(g.set_index("ts").value, self.log.end)
+            periods = service.slow_periods(table, ev.ts[(ev.component == comp) & (ev.is_error | (ev.http_status >= 500))])
+            self.response[comp] = {"table": table, "periods": periods}
+            for p in periods:
+                what = f"responses of {comp} took {p['peak']:.0f} ms at {p['peak_at']:%H:%M} (95th percentile), usually {p['usual']:.0f} ms"
+                out.append(self._anomaly(p["start"], p["end"], [comp], comp, min(p["peak"] / p["usual"] / 10, 1), "Suspicious" if p["real"] else "Normal",
+                                         what if p["real"] else f"short spike, too brief for an alarm: {what}", kind="slow_responses", known_at=p["known_at"]))
+        return out
+
+    @staticmethod
+    def _judge_busy(rows: list[dict]) -> None:
+        """More lines alone are no problem, so they never raise the level."""
+        slow = [a for a in rows if a["kind"] == "slow_responses" and a["level"] != "Normal"]
+        for a in rows:
+            if a["kind"] == "busy":
+                also = any(s["start"] < a["end"] and a["start"] < s["end"] and set(s["components"]) & set(a["components"]) for s in slow)
+                a["level"] = "Normal"
+                a["why"] = ("busy while responses were slow: " if also else "busy, but healthy (no extra errors or slow responses): ") + a["why"]
+
+    def _anomaly(self, start, end, components, first, score, level, why, peak_row=None, kind=None, known_at=None) -> dict:
+        """kind: errors, busy, traffic_drop or slow_responses; None for the BGL model. known_at: when the alarm was possible."""
         ev = self.log.events
         part = ev[(ev.ts >= start) & (ev.ts < end) & ev.component.isin(components)]
         order = part.assign(bad=part.is_error * 2 + (part.level == "WARNING")).groupby("template").agg(bad=("bad", "max"), n=("ts", "size")).sort_values(["bad", "n"], ascending=False)
-        return {"start": start, "end": end, "components": components, "component": first, "score": score, "level": level, "why": why, "peak_row": peak_row,
+        return {"start": start, "end": end, "components": components, "component": first, "score": score, "level": level, "why": why, "peak_row": peak_row, "kind": kind, "known_at": known_at,
                 "errors": int(part.is_error.sum()), "messages": [f"{t[:180]} ({int(r.n)} times)" for t, r in order.head(5).iterrows()], "templates": list(order.index[order.bad > 0][:8])}
 
     def find_new_messages(self) -> dict:
-        """First appearances. BGL: never seen in the history before this log. Others: absent from the first quarter."""
+        """First appearances. BGL: never seen in the history before this log. OpenStack: not on the routine list. Others: absent from the first quarter."""
         ev = self.log.events
         if ev.empty:
             return {"new_messages": [], "note": "this log has no text messages"}
         if self.log.kind == "bgl":
             new, basis = ev[ev.template_id.isin(self.log.new_templates)], "never seen in the BGL history before this log"
+        elif self.log.kind == "openstack":
+            new, basis = ev[not_routine(ev.message)], "not in the list of routine messages from a fault-free OpenStack run"
         else:
             cut = self.log.start + (self.log.end - self.log.start) / 4
             new, basis = ev[~ev.template_id.isin(ev.template_id[ev.ts <= cut])], "absent from the first quarter of this log"
@@ -166,6 +218,29 @@ class Toolbox:
         g = g.assign(w=g.level.eq("WARNING") | g.bad).sort_values(["w", "first"], ascending=[False, True]).head(8)
         return {"meaning_of_new": basis, "new_message_types": int(new.template_id.nunique()), "first_warning_or_error": when(bad.ts.min()) if len(bad) else None, "new_messages": [
             {"message": t[:220], "level": r.level, "count": int(r["count"]), "components": int(r.components), "first_seen": when(r["first"]), "first_component": r["where"], "example_line": int(r.line_no)} for t, r in g.iterrows()]}
+
+    def find_stuck_operations(self) -> dict:
+        """Virtual machines that did not start in the usual time of this log."""
+        if self.log.kind != "openstack":
+            raise ToolError("This check knows the steps of OpenStack virtual machines only.")
+        ev = self.log.events[self.log.events.instance_id.notna()]
+        having = lambda text: ev[ev.message.str.contains(text, regex=False)].drop_duplicates("instance_id").set_index("instance_id")
+        begin, end, spawned = having("Creating image"), having("VM Started"), having("seconds to spawn")
+        found, checked = stuck(begin.ts, end.ts, self.log.end)
+        self._found.pop("stuck", None)
+        self.stuck = [x | {"component": begin.component[x["id"]], "line_no": int(begin.line_no[x["id"]]), "spawned": spawned.ts.get(x["id"])} for x in found]
+        out = {"operation": "start of a virtual machine, from 'Creating image' to 'VM Started'", "started": len(begin), "checked": checked, "not_checked": len(begin) - checked}
+        if not checked:
+            return out | {"stuck": None, "status": "not enough history" if len(begin) else "no virtual machine was started in this log",
+                          "note": f"each start is compared with at least {MIN_HISTORY} earlier finished ones, so this is not a sign that all is well"}
+        if found:
+            first = min(self.stuck, key=lambda x: x["alarm"])
+            self._find("stuck", "Suspicious", f"{len(found)} virtual machine start(s) got stuck, the first: {first['id']}", first["alarm"])
+        shown = sorted(self.stuck, key=lambda x: x["alarm"])
+        return out | {"stuck": len(found), "status": "stuck operations found" if found else "ok", "operations": [
+            {"vm": x["id"], "component": x["component"], "started_at": when(x["start"]), "alarm_at": when(x["alarm"]), "usual_seconds": number(x["usual_s"]), "limit_seconds": number(x["limit_s"]),
+             "start_took_seconds": "not finished" if x["took_s"] is None else number(x["took_s"]),
+             "seconds_from_alarm_to_spawn_finished": None if x["spawned"] is None else number((x["spawned"] - x["alarm"]).total_seconds()), "example_line": x["line_no"]} for x in shown[:10]]}
 
     # ---------- the user's own limits ----------
     def check_limit(self, metric: str, limit: float, direction: str = "above", component: str = "any", horizon_minutes: float = 30) -> dict:
@@ -228,7 +303,7 @@ class Toolbox:
     def explain_anomaly(self, anomaly_id: str) -> dict:
         a = self._get(anomaly_id)
         if a["peak_row"] is None:
-            return {"anomaly_id": anomaly_id, "method": "comparison with the earlier part of the log", "reason": a["why"], "main_messages": a["messages"]}
+            return {"anomaly_id": anomaly_id, "kind": a["kind"], "level": a["level"], "method": "comparison with the earlier part of the log", "reason": a["why"], "main_messages": a["messages"]}
         _, texts, _ = bgl_templates()
         row = self.scores.iloc[a["peak_row"]]
         # Absent messages also move the score, but "X did not happen" explains little to a person.
@@ -250,7 +325,7 @@ class Toolbox:
                     raise ToolError("use times like 2026-12-08 10:30:00") from e
                 ev = ev[getattr(ev.ts, side)(t.tz_localize("UTC") if t.tzinfo is None else t)]
         for word in text.lower().split():
-            ev = ev[ev.message.str.lower().str.contains(word, regex=False) | ev.component.str.lower().str.contains(word, regex=False)]
+            ev = ev[np.logical_or.reduce([ev[c].fillna("").astype(str).str.lower().str.contains(word, regex=False).to_numpy(bool) for c in ("message", "component", "request_id", "instance_id")])]
         return {"matching_lines": len(ev), "lines": self._lines(ev.head(max(1, min(int(limit), 20))))}
 
     def get_lines_around(self, line_no: int, count: int = 5) -> dict:
@@ -301,10 +376,13 @@ class Toolbox:
     def suggest_actions(self) -> dict:
         """Hand-written rules, applied to what the other tools found."""
         texts = [f"{c['metric'].split('_per_')[0].replace('_', ' ')} beyond or near the limit" for c in self.limits.values() if c["rows"][0]["state"] != "ok"]
-        for a in sorted(self.anomalies.values(), key=lambda a: -a["score"])[:3]:
-            texts += a["templates"][:4]
+        texts += ["VM start is stuck"] if self.stuck else []
+        named = {"traffic_drop": "log lines from a service almost stopped", "slow_responses": "slow responses"}
+        for a in [a for a in self.ranked() if a["level"] != "Normal"][:3]:
+            texts += ([named[a["kind"]]] if a["kind"] in named else []) + a["templates"][:4]
         ev = self.log.events
-        texts += list(ev[ev.template_id.isin(self.log.new_templates) & (ev.is_error | (ev.level == "WARNING"))].template.unique()[:5])
+        new = not_routine(ev.message) if self.log.kind == "openstack" else ev.template_id.isin(self.log.new_templates)
+        texts += list(ev[new & (ev.is_error | (ev.level == "WARNING"))].template.unique()[:5])
         if not texts:
             return {"actions": [], "note": "no problem was found, so there is nothing to suggest"}
         return {"actions": suggest(texts, self.log.kind == "bgl") or suggest(texts, False), "source": "hand-written rules"}
@@ -334,8 +412,12 @@ class Toolbox:
 
     @property
     def analysed(self) -> bool:
-        """Without these two tools, "nothing found" does not mean "Normal"."""
-        return {"detect_anomalies", "find_new_messages"} <= {e["tool"] for e in self.evidence.values()}
+        """Without these tools, "nothing found" does not mean "Normal"."""
+        return set(self.must_run) <= {e["tool"] for e in self.evidence.values()}
+
+    @property
+    def must_run(self) -> list[str]:
+        return ["detect_anomalies", "find_new_messages", *(["find_stuck_operations"] if self.log.kind == "openstack" else [])]
 
     @property
     def level(self) -> str:
@@ -358,7 +440,7 @@ class Toolbox:
         return ev if component in ("any", "", None) else ev[ev.component == self._component(component)]
 
     def _lines(self, ev) -> list[dict]:
-        return [{"line_no": int(e.line_no), "time": when(e.ts), "component": e.component, "level": e.level, "text": e.message[:260]} for e in ev.itertuples()]
+        return [{"line_no": int(e.line_no), "time": when(e.ts), "component": e.component, "level": e.level, "text": e.message[:260]} | {k: v for k in ("request_id", "instance_id") if isinstance(v := getattr(e, k), str)} for e in ev.itertuples()]
 
 
 S, N, I = {"type": "string"}, {"type": "number"}, {"type": "integer"}
@@ -369,7 +451,9 @@ ANOMALY = {"type": "string", "description": "ID from detect_anomalies, e.g. A1"}
 SPECS = {
     "get_overview": ("Format, time range, components, levels and available metrics of the log.", {}, []),
     "get_top_messages": ("Most frequent message types, optionally only errors or warnings.", {"level": LEVEL, "component": COMP, "limit": I}, []),
-    "detect_anomalies": ("Run the anomaly detection model on the whole log. Returns anomalies with IDs and a level.", {}, []),
+    "detect_anomalies": ("Run anomaly detection on the whole log. Returns anomalies with IDs and a level. BGL logs: the trained model. Other logs: more errors than usual, a service whose log lines almost stop, "
+                         "and slow responses; short spikes and busy but healthy periods are listed as Normal.", {}, []),
+    "find_stuck_operations": ("Find virtual machines that hang while starting. The alarm time is when the usual start time ran out, so it warns while the machine is still stuck. OpenStack logs only.", {}, []),
     "find_new_messages": ("Find message types that were never seen before. New warnings often come before a failure, and the detection model cannot recognise them.", {}, []),
     "check_limit": ("Check a limit the user gave for a metric, e.g. CPU above 80. Says if and when it was crossed, when an early warning was possible, and when it will be crossed if the trend continues. "
                     "Works on metrics from get_overview, and on error_lines or log_lines.",
@@ -378,7 +462,7 @@ SPECS = {
     "get_metric_trend": ("How a metric developed over time, per component.", {"metric": S, "component": COMP}, ["metric"]),
     "explain_anomaly": ("Why the model flagged an anomaly: the messages that raised its score (SHAP).", {"anomaly_id": ANOMALY}, ["anomaly_id"]),
     "compare_components": ("Which components were affected in an anomaly, and in what order.", {"anomaly_id": ANOMALY}, ["anomaly_id"]),
-    "search_logs": ("Search log lines by words, level, component and time.", {"text": S, "level": LEVEL, "component": COMP, "start": S, "end": S, "limit": I}, []),
+    "search_logs": ("Search log lines by words, level, component and time. The words may be a request ID or virtual machine ID.", {"text": S, "level": LEVEL, "component": COMP, "start": S, "end": S, "limit": I}, []),
     "get_lines_around": ("Log lines just before and after a line number.", {"line_no": I, "count": I}, ["line_no"]),
     "find_similar_incidents": ("Search the vector database for earlier incidents like this anomaly, and what followed them. BGL logs only.", {"anomaly_id": ANOMALY}, ["anomaly_id"]),
     "suggest_actions": ("Suggested next steps for the problems found so far. Call it after the detection tools.", {}, []),

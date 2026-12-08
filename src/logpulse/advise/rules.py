@@ -19,6 +19,9 @@ BGL_RULES = [
     (r"kernel (panic|terminated)|rts", "Kernel stopped", "Collect the core files and restart the partition."),
 ]
 GENERAL_RULES = [
+    (r"VM start is stuck", "VM start is stuck", "Check the compute host: hypervisor, disk speed and image storage. Rebuild or move the VM if it does not start."),
+    (r"log lines from a service almost stopped", "Log lines from a service almost stopped", "Check that the service is running and reachable, then the services it depends on."),
+    (r"validating token|identity (server|service)|keystone", "Token or identity server error", "Check the identity service (Keystone) and the network path to it."),
     (r"cpu", "High CPU", "Find the process using the most CPU, then move load to another instance or scale out."),
     (r"memory|heap|out of memory|\boom\b", "Memory running out", "Check for a memory leak, and restart the service in a controlled way before it is killed."),
     (r"disk|no space|storage", "Disk problem", "Free or add disk space, and check log rotation."),

@@ -17,9 +17,10 @@ from logpulse.parse.pipeline import PROCESSED, SAMPLES
 
 DEMO = SAMPLES / "demo"
 CASES = {"Web shop: CPU is rising (synthetic)": "6_synthetic_server_cpu_rising", "Web shop: CPU failure (synthetic)": "7_synthetic_server_cpu_failure",
+         "OpenStack cloud: virtual machines get stuck (real)": "8_openstack_slow_vms", "OpenStack cloud: API outage (real)": "9_openstack_api_outage",
          "Supercomputer: unseen cooling failure (synthetic)": "4_synthetic_cooling_failure", "Supercomputer: normal hour (synthetic)": "5_synthetic_normal",
          "Supercomputer: real failure": "2_failure_under_way", "Supercomputer: real normal hour": "3_normal_operation",
-         "Supercomputer: real failure, hour before": "1_warning_before_failure", "OpenStack cloud: real sample": "openstack"}
+         "Supercomputer: real failure, hour before": "1_warning_before_failure", "OpenStack cloud: small sample (real)": "openstack"}
 FORMATS = {"bgl": "BGL", "openstack": "OpenStack", "json": "JSON", "csv": "CSV", "text": "Text"}
 COLOR = {"Normal": "#2e7d32", "Suspicious": "#b26a00", "Critical": "#c62828"}
 ICON = {"Normal": "✅", "Suspicious": "⚠️", "Critical": "🚨"}
@@ -45,11 +46,19 @@ def look(fig, height=260, y=None, **kw):
 # ---------- 1 Explore ----------
 def explore(box: Toolbox):
     log, o = box.log, box.get_overview()
-    c = st.columns(5)
-    for col, (k, v) in zip(c, {"Format": FORMATS[log.kind], "Lines read": f"{log.lines - log.failed:,}", "Components": o["components"], "Message types": o["message_types"], "Error lines": f"{o['error_lines']:,}"}.items()):
+    c = st.columns([1.5, 1, 1, 1, 1])
+    for col, (k, v) in zip(c, {"Format": FORMATS[log.kind], "Lines read": f"{log.line_counts['read']:,}", "Components": o["components"], "Message types": o["message_types"], "Error lines": f"{o['error_lines']:,}"}.items()):
         col.metric(k, v)
-    st.caption(f"From {o['from']} to {o['to']}." + (f" {log.failed:,} lines could not be read and were skipped." if log.failed else ""))
+    n = log.line_counts
+    st.caption(f"From {o['from']} to {o['to']}. {n['total']:,} lines in total = " + " + ".join(f"{v:,} {k}" for k, v in n.items() if k != "total") + ".")
     ev = log.events
+    if len(ev):
+        st.subheader("Service health")
+        h = box.service_health().dropna(axis=1, how="all").reset_index()
+        st.dataframe(h, hide_index=True, width="stretch", height=min(38 + 35 * len(h), 260), column_config={
+            "component": "Component", "lines": st.column_config.NumberColumn("Lines", format="localized"), "errors": st.column_config.NumberColumn("Errors", format="localized"),
+            "error_share": st.column_config.NumberColumn("Error rate", format="percent"), "p95_response_ms": st.column_config.NumberColumn("Response time, 95th percentile (ms)", format="%.0f"),
+            "http_5xx": st.column_config.NumberColumn("Server errors (HTTP 5xx)", format="%d")})
     if len(ev):
         st.subheader("Log lines over time")
         g = ev.assign(t=ev.ts.dt.floor(box.step), kind=ev.is_error.map({True: "Error lines", False: "Other lines"})).groupby(["t", "kind"]).size().unstack(fill_value=0)
@@ -65,8 +74,33 @@ def explore(box: Toolbox):
         st.caption("The Parser replaces changing parts with <*>, so thousands of lines become a few types.")
         t = ev.groupby("template").agg(Lines=("ts", "size"), Level=("level", "first"), Components=("component", "nunique"), First=("ts", "min"), Last=("ts", "max")).sort_values("Lines", ascending=False)
         st.dataframe(t.reset_index(names="Message type"), hide_index=True, width="stretch", height=260)
-        with st.expander("Structured table (first 500 lines)"):
-            st.dataframe(ev[["line_no", "ts", "component", "node", "level", "template_id", "message"]].head(500), hide_index=True, width="stretch")
+        with st.expander("Structured table with filters"):
+            structured(ev)
+
+
+def structured(ev: pd.DataFrame):
+    a, b, c = st.columns([2, 1, 1])
+    text = a.text_input("Text in the message")
+    levels = b.multiselect("Level", sorted(ev.level.unique()))
+    components = c.multiselect("Component", sorted(ev.component.unique()))
+    ids = {}
+    if ev.instance_id.notna().any() or ev.request_id.notna().any():
+        a, b = st.columns(2)
+        ids = {"instance_id": a.text_input("Virtual machine ID, or part of it"), "request_id": b.text_input("Request ID, or part of it")}
+    d = ev[ev.message.str.contains(text.strip(), case=False, regex=False)] if text.strip() else ev
+    d = d[d.level.isin(levels)] if levels else d
+    d = d[d.component.isin(components)] if components else d
+    for col, x in ids.items():
+        d = d[d[col].fillna("").astype(str).str.contains(x.strip(), case=False, regex=False)] if x.strip() else d
+    st.caption(f"{len(d):,} of {len(ev):,} events match" + (", the first 500 are shown." if len(d) > 500 else "."))
+    st.dataframe(d[["line_no", "ts", "component", "node", "level", "template_id", "message", *ids]].head(500), hide_index=True, width="stretch")
+
+
+def with_gaps(s: pd.Series) -> pd.Series:
+    """An empty point in every long pause, so the chart draws no line across missing data."""
+    step = s.index.to_series().diff()
+    far = step > max(10 * step.median(), pd.Timedelta("2min")) if len(s) > 2 else step.isna() & False
+    return pd.concat([s, pd.Series(float("nan"), s.index[far] - pd.Timedelta("1ms"))]).sort_index() if far.any() else s
 
 
 def metric_chart(box: Toolbox, name: str, limit: dict | None = None):
@@ -77,7 +111,7 @@ def metric_chart(box: Toolbox, name: str, limit: dict | None = None):
     else:
         order = d.component.value_counts().index[:6] if not limit else [r["component"] for r in limit["rows"][:6]]
         parts = [(c, d[d.component == c].set_index("ts").value) for c in sorted(order)]
-    fig = go.Figure([go.Scatter(x=s.index, y=s, name=c, mode="lines", line=dict(width=2, color=SERIES[i])) for i, (c, s) in enumerate(parts)])
+    fig = go.Figure([go.Scatter(x=(g := with_gaps(s)).index, y=g, name=c, mode="lines", line=dict(width=2, color=SERIES[i])) for i, (c, s) in enumerate(parts)])
     if limit:
         fig.add_hline(y=limit["limit"], line_dash="dash", line_color=COLOR["Critical"], annotation_text=f"Your limit: {limit['limit']:g}", annotation_position="top left")
         r = limit["rows"][0]
@@ -182,10 +216,32 @@ def shap_chart(reasons: list[dict]):
     return look(fig, 70 + 38 * len(r), showlegend=False, xaxis_title="Raised (+) or lowered (−) the failure score")
 
 
+def response_chart(x: dict):
+    """Response time per minute against its usual value. Problems and short spikes differ in shape, not only in colour."""
+    t = x["table"]
+    v = with_gaps(t.value)
+    fig = go.Figure([go.Scatter(x=v.index, y=v, name="95th percentile per minute", mode="lines", line=dict(width=2, color=SERIES[0])),
+                     go.Scatter(x=(u := with_gaps(t.usual.dropna())).index, y=u, name="Usual value", mode="lines", line=dict(width=2, color="#6b6a66", dash="dot"))])
+    for real, name, symbol, color in ((True, "Real problem", "triangle-up", COLOR["Critical"]), (False, "Short spike, no alarm", "circle-open", "#6b6a66")):
+        hit = pd.concat([t[t.slow & (t.index >= p["start"]) & (t.index < p["end"])] for p in x["periods"] if p["real"] == real] or [t[:0]])
+        if len(hit):
+            fig.add_trace(go.Scatter(x=hit.index, y=hit.value, name=name, mode="markers", marker=dict(size=11, symbol=symbol, color=color, line=dict(width=2, color=color))))
+    return look(fig, y="Response time (ms)", hovermode="x unified", showlegend=True, yaxis_rangemode="tozero")
+
+
+def stuck_table(box: Toolbox):
+    st.dataframe(pd.DataFrame([{"Virtual machine": x["id"], "Started at": f"{x['start']:%H:%M:%S}", "Alarm at": f"{x['alarm']:%H:%M:%S}", "Usual (s)": round(x["usual_s"], 1), "Alarm after (s)": round(x["limit_s"], 1),
+                                "Start took (s)": "not finished" if x["took_s"] is None else f"{x['took_s']:.1f}", "Line": x["line_no"]} for x in box.stuck]), hide_index=True, width="stretch")
+
+
 def truth(name: str):
     """Only for real demo logs, and only on request."""
     answer = json.loads((DEMO / "answers.json").read_text()).get(name)
     if answer and st.toggle("Show what really happened", help="From the dataset's failure labels. The agents never see this."):
+        if "failed_vms" in answer:
+            st.info(f"The dataset marks {len(answer['failed_vms'])} virtual machines as failed: " + ", ".join(f"{v[:8]} (started {t[11:]})" for v, t in answer["failed_vms"].items()) + "." if answer["failed_vms"]
+                    else "The dataset has no failure labels for this period. The outage is visible in the log, but nobody has confirmed its cause.")
+            return
         st.info(f"The first recorded failure line came at {pd.Timestamp(answer['failure_start']):%d %b %Y, %H:%M} UTC." if answer["failure_start"]
                 else "No failure was recorded during this log or in the 3 hours after it.")
 
@@ -218,10 +274,19 @@ def analysis(box: Toolbox, use_llm: bool, name: str):
     if box.log.kind == "bgl" and hasattr(box, "scores"):
         st.subheader("Failure score from the Random Forest")
         st.plotly_chart(score_chart(box), width="stretch", key="score")
+    if box.stuck:
+        st.subheader("Virtual machines that got stuck while starting")
+        st.caption("The alarm comes when the usual start time has run out, while the machine is still stuck.")
+        stuck_table(box)
+    judged = {c: x for c, x in box.response.items() if x["table"].usual.notna().any()}
+    if judged:
+        st.subheader("Response time")
+        order = sorted(judged, key=lambda c: (-sum(p["real"] for p in judged[c]["periods"]), -len(judged[c]["periods"]), c))
+        st.plotly_chart(response_chart(judged[st.selectbox("Component", order) if len(order) > 1 else order[0]]), width="stretch", key="response")
     if box.anomalies:
         st.subheader("Anomalies")
-        order = sorted(box.anomalies.values(), key=lambda a: -a["score"])
-        pick = st.selectbox("Anomaly", order, format_func=lambda a: f"{a['id']}: {a['level']}, {a['start']:%H:%M} to {a['end']:%H:%M}, {a['component']}")
+        order = box.ranked()
+        pick = st.selectbox("Anomaly", order, format_func=lambda a: f"{a['id']}: {a['level'] if a['level'] != 'Normal' else 'No alarm'}, {a['start']:%H:%M} to {a['end']:%H:%M}, {a['component']}")
         st.markdown(safe(pick["why"]))
         if pick["peak_row"] is not None:
             why = box.explain_anomaly(pick["id"])["reasons"]
@@ -230,7 +295,10 @@ def analysis(box: Toolbox, use_llm: bool, name: str):
                 st.plotly_chart(shap_chart(why), width="stretch", key="shap")
         ev = box.log.events
         part = ev[(ev.ts >= pick["start"]) & (ev.ts < pick["end"]) & ev.component.isin(pick["components"])]
-        with st.expander("Log lines of this anomaly (first 200)"):
+        title = "Log lines of this anomaly (first 200)"
+        if pick["kind"] == "traffic_drop":
+            part, title = ev[(ev.ts < pick["start"]) & ev.component.isin(pick["components"])].tail(50), f"Last log lines of {pick['component']} before they almost stopped"
+        with st.expander(title):
             st.dataframe(part[["line_no", "ts", "component", "level", "message"]].head(200), hide_index=True, width="stretch")
 
 
@@ -238,7 +306,7 @@ def chat(box: Toolbox, use_llm: bool):
     st.caption("Give your own limit in plain words, or ask anything about this log. The Assistant picks the tools it needs.")
     talk = st.session_state.setdefault("chat", [])
     cpu = "cpu_percent" in set(box.log.metrics.metric)
-    ideas = ["My CPU will crash if it goes beyond 80%. Are there any early warnings in my log?" if cpu else "Warn me if there are more than 20 error lines at once. Any early warnings?",
+    ideas = ["My CPU will crash if it goes beyond 80%. Are there any early warnings in my log?" if cpu else "Did any virtual machine get stuck while starting?" if box.log.kind == "openstack" else "Warn me if there are more than 20 error lines at once. Any early warnings?",
              "Which component had a problem first?", "What should I do next?"]
     cols = st.columns(len(ideas))
     asked = next((q for c, q in zip(cols, ideas) if c.button(q, width="stretch")), None)
@@ -284,7 +352,13 @@ def about():
 - It recognises failure types it has seen. New kinds of messages are the job of `find_new_messages`.
 - It detects failures as they start; it does not predict them. Its early-warning rate is no better than chance.
 - Early warnings come from your own limits and from new messages. The limit check was tested on simulated values only.
-- Logs other than BGL get a statistical check, because no model was trained for them.
+- Logs other than BGL get statistical checks, because no model was trained for them: more errors than usual, log lines that almost stop, and slow responses.
+""")
+    st.subheader("OpenStack checks")
+    st.markdown("""
+- The stuck-machine alarm found 4 of the 4 labelled failures, with 1 other alarm, in about 29.5 hours of logs. That other machine was also slow.
+- For those 4 failures, it came 13 to 34 seconds before the slow start finished. It warns while the problem is happening; it does not predict it.
+- Four failures are few, and the limits were set by hand on this same data, so this is not an independent test.
 """)
     if st.toggle("Show the full BGL training data"):
         d = bgl_days()

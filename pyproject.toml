@@ -12,3 +12,6 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+logpulse = ["parse/*.json"]

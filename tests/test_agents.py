@@ -80,7 +80,9 @@ def test_limit_tool_decides_the_level():
 def test_statistical_check_and_new_messages_on_other_formats():
     b = box(150)
     found = call(b, "detect_anomalies", {})
-    assert found["anomalies"] and all(a["first_component"] == "web-01" for a in found["anomalies"]) and b.level == "Critical"
+    real = [a for a in found["anomalies"] if a["level"] != "Normal"]
+    assert real and all(a["first_component"] == "web-01" for a in real) and b.level == "Critical"
+    assert [a["kind"] for a in found["anomalies"] if a["first_component"] == "web-02"] == ["slow_responses"]       # one short spike, listed as Normal
     new = call(b, "find_new_messages", {})
     assert "worker queue" in new["new_messages"][0]["message"]
     assert call(b, "find_similar_incidents", {"anomaly_id": "A1"})["error"]

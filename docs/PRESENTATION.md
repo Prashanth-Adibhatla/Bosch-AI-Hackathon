@@ -10,10 +10,11 @@
 
 | Feedback | Change |
 |---|---|
-| "It is not really an agent" | The LLM now gets a goal and 12 tools, and decides itself which to call and when to stop |
+| "It is not really an agent" | The LLM now gets a goal and 13 tools, and decides itself which to call and when to stop |
 | Four models in a hybrid | One strong model, a Random Forest. The four older models stay in the repo as a comparison |
 | "Let me give my own threshold" | Say "my CPU crashes above 80%" in the chat, or enter it in the sidebar. LogPulse looks for early warnings against that limit |
 | Only BGL logs | Also reads OpenStack, JSON lines, CSV and text logs with timestamps |
+| OpenStack problems were missed | New checks: stuck virtual machines, log lines that almost stop, slow responses. Short spikes no longer raise an alarm |
 
 ---
 
@@ -64,16 +65,17 @@ flowchart TD
 | Agent | Job | LLM? |
 |---|---|---|
 | Parser | Finds the format, fields, message types and metrics | No |
-| Detective | Investigates the log with 10 tools | Yes |
+| Detective | Investigates the log with up to 11 tools | Yes |
 | Advisor | Explains, compares with past incidents, suggests the next step | Yes |
-| Assistant | Answers questions in the chat with all 12 tools | Yes |
+| Assistant | Answers questions in the chat with all tools that fit the log | Yes |
 | Skeptic | Rejects claims that the evidence does not support | No |
 
 | Tool | What it does |
 |---|---|
 | `get_overview` | Format, time range, components, metrics |
 | `get_top_messages` | Most frequent message types |
-| `detect_anomalies` | Random Forest for BGL; a statistical check for other logs |
+| `detect_anomalies` | Random Forest for BGL. Other logs: more errors than usual, log lines that almost stop, slow responses |
+| `find_stuck_operations` | Virtual machines that hang while starting (OpenStack only) |
 | `find_new_messages` | Messages never seen before |
 | `check_limit` | Your own limit: crossed or not, first warning, time left |
 | `get_metric_trend` | How CPU, memory or response time developed |
@@ -110,6 +112,16 @@ A single short spike below the limit gives no warning.
 
 ---
 
+### Checks for logs without a trained model
+- **Stuck machine:** a virtual machine usually starts in about 13 s. If it takes over 1.25 times the usual time (and at least 3 s longer), the alarm comes while it is still stuck.
+- **Traffic drop:** a service writes less than 20% of its usual lines for 3 minutes in a row.
+- **Slow responses:** at least twice the usual response time, and far outside its normal variation. One slow minute without an error is a short spike and raises no alarm.
+- **More lines without more errors:** "busy, but healthy", no alarm.
+
+Each check compares a service only with its own past in the same log.
+
+---
+
 ## 6. Results
 
 ### Final test: days 90+, 362 failures, run once
@@ -126,6 +138,20 @@ A single short spike below the limit gives no warning.
 - The Day 1 filter warned in the hour before 11.9% of failures, against 7.6% by chance (p = 0.002), median 32 minutes. It is not part of the new agents.
 - Limit check, on **simulated** values: with no real trend, 0-1% of four-hour logs gave a false warning. With little noise it always warned before the limit, by a median of 6 to 21 minutes depending on how fast the value rose. With strong noise it warned in 31-81% of cases. It has not been tested on real CPU data.
 
+### OpenStack checks
+Run on all three OpenStack files, about 29.5 hours, each file separately:
+
+| | Run with 4 labelled failures | Normal run 1 | Normal run 2 |
+|---|---|---|---|
+| Stuck machines | **4 of 4 failures, 1 other alarm** | 0 | 0 |
+| Traffic drops | 0 | 0 | 1 (API outage) |
+| Slow responses | 0 | 0 | 1 (same outage) |
+
+- The other alarm was for a machine that was also slow (19.8 s, usually about 13 s), but is not labelled a failure.
+- For the 4 failures, the alarm came 13 to 34 seconds before the slow start finished. It warns while the problem is happening; it does not predict it.
+- Before the outage, all eight pieces of normal run 2 (seven of 2 hours and a shorter last one) are now Normal. With the code before this upgrade, 7 of these 8 were Suspicious.
+- **Limits of this test:** 4 failures are few, and we set the limits by hand on this same data. The outage has no label.
+
 ### The four older models (days 30-90, tuning period, not comparable with the final test)
 Isolation Forest F1 0.634, semantic 0.626, LSTM 0.520, all four combined 0.842, filter alone 0.836. Combining them gained almost nothing, so we replaced them.
 
@@ -140,7 +166,9 @@ Start: `.venv/bin/streamlit run app/dashboard.py`. Run each step once before pre
 3. Choose "Supercomputer: unseen cooling failure", **Agent analysis**, **Run the agents**. *"Watch it choose its tools. New messages gave the first sign at 16:25, the model raised the alarm at 16:40."*
 4. Open **Evidence**. *"Every claim points to a tool result, and code checks the numbers."*
 
-Say that both logs are made up. For real data, use "Supercomputer: real failure".
+Say that both logs are made up.
+
+**Real data instead:** "OpenStack cloud: API outage". *"Responses became six times slower at 06:25. Then the API almost stopped logging. The agent noticed both."* Or "OpenStack cloud: virtual machines get stuck", then open **Show what really happened** to compare with the labels.
 
 ---
 
@@ -158,6 +186,10 @@ Say that both logs are made up. For real data, use "Supercomputer: real failure"
 
 **Does it work on my logs?** It reads most logs with timestamps. Limits, new messages and the statistical check work there. The trained model and the incident database are for BGL only.
 
+**How do you tell a normal spike from a real problem?** A problem must last, or come with errors. In the web shop demo, web-02 has one slow minute and gets no alarm; web-01 stays slow and does.
+
+**Why no machine learning for OpenStack?** There are only 4 labelled failures. A model would learn those 4, and the score would mean little.
+
 **Why Python and not Spring with LangChain4j?** Our models, SHAP, parser and vector database are Python, and LangGraph is the framework named in the task. A Java service could call this through an API later.
 
 ---
@@ -166,6 +198,8 @@ Say that both logs are made up. For real data, use "Supercomputer: real failure"
 - "We predict failures." The limit check warns about a trend; the model detects.
 - "95% on any log." That number is for BGL only.
 - "32 minutes of warning" from the web shop demo as a result. That log is made up.
+- "100% on OpenStack." Say "4 of 4 labelled failures, with 1 other alarm".
+- "The API was down." The log only shows that its lines almost stopped.
 - "The AI finds the root cause." `compare_components` shows who was first, which is a hint, not proof.
 
 ---
@@ -183,5 +217,6 @@ Say that both logs are made up. For real data, use "Supercomputer: real failure"
 | Data and patterns | `python -m logpulse.eval.data_profile` |
 | Random Forest | `python -m logpulse.eval.train_forest` (the final test was run once; do not tune on it) |
 | Day 1 filter, alarm on any error | `python -m logpulse.eval.compare_table` |
+| OpenStack checks | `python -m logpulse.eval.openstack_checks` |
 | Limit check, simulated | `python -m logpulse.eval.threshold_sim` |
 | Older models | `python -m logpulse.eval.score_file data/scores/iforest_bgl.parquet`, `python -m logpulse.eval.tune_fusion` |

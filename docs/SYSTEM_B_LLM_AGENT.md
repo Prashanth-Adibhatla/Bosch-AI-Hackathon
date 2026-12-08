@@ -76,5 +76,5 @@ The dashboard calls `logpulse.agents.analyst.stream(box, question)`. BGL logs al
 | `advise/rules.py` | Suggested next steps (written by hand) |
 | `advise/llm.py` | One Gemini turn with tools |
 | `advise/checks.py` | The Skeptic: checks every claim |
-| `agents/tools.py` | The 12 tools |
+| `agents/tools.py` | The 13 tools |
 | `agents/analyst.py` | The agents, LangGraph flow and command line |
