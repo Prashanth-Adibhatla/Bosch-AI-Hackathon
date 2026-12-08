@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1190" width="1600" height="1190"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker><marker id="b" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#6e7781"/></marker></defs><rect width="1600" height="1190" fill="white"/><text x="800.0" y="44" font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#1f2328" text-anchor="middle">LogPulse: current architecture (Milestones 1 and 2)</text>
+<rect x="520" y="62" width="20" height="20" rx="4" fill="#e7f0fd" stroke="#257de0" stroke-width="2"/>
+<text x="548" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="start">LLM agent (Gemini)</text>
+<rect x="730" y="62" width="20" height="20" rx="4" fill="#f3f4f6" stroke="#8c959f" stroke-width="2"/>
+<text x="758" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="start">Code, no LLM</text>
+<rect x="940" y="62" width="20" height="20" rx="4" fill="#e8f6ef" stroke="#2a9d6f" stroke-width="2"/>
+<text x="968" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="start">Data</text>
+<rect x="30" y="100" width="1540" height="190" rx="14" fill="#fbfbfa" stroke="#d8dee4"/>
+<text x="50" y="130" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#57606a" text-anchor="start">1  Read the log</text>
+<rect x="60" y="150" width="290" height="115" rx="10" fill="#e8f6ef" stroke="#2a9d6f" stroke-width="2"/>
+<text x="205.0" y="192.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Log</text>
+<text x="205.0" y="214.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">BGL, OpenStack, JSON,</text>
+<text x="205.0" y="235.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">CSV or timestamped text</text>
+<rect x="430" y="150" width="350" height="115" rx="10" fill="#f3f4f6" stroke="#8c959f" stroke-width="2"/>
+<text x="605.0" y="183.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Parser</text>
+<text x="605.0" y="203.5" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">CODE</text>
+<text x="605.0" y="225.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">finds format, time, component, level,</text>
+<text x="605.0" y="246.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">message types (Drain3) and metrics</text>
+<rect x="860" y="150" width="290" height="115" rx="10" fill="#e8f6ef" stroke="#2a9d6f" stroke-width="2"/>
+<text x="1005.0" y="203.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Structured log</text>
+<text x="1005.0" y="225.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">events, metrics, message types</text>
+<rect x="1250" y="150" width="290" height="115" rx="10" fill="#e8f6ef" stroke="#2a9d6f" stroke-width="2"/>
+<text x="1395.0" y="192.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">User</text>
+<text x="1395.0" y="214.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">own limits: “CPU above 80%”</text>
+<text x="1395.0" y="235.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">questions in the chat</text>
+<path d="M350,207 L424,207" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M780,207 L854,207" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="325" width="1540" height="330" rx="14" fill="#fbfbfa" stroke="#d8dee4"/>
+<text x="50" y="355" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#57606a" text-anchor="start">2  Agents (LangGraph)</text>
+<rect x="60" y="375" width="260" height="110" rx="10" fill="#e7f0fd" stroke="#257de0" stroke-width="2"/>
+<text x="190.0" y="416.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Detective</text>
+<text x="190.0" y="436.5" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#257de0" text-anchor="middle">LLM AGENT</text>
+<text x="190.0" y="458.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">chooses tools, investigates</text>
+<rect x="390" y="375" width="230" height="110" rx="10" fill="#f3f4f6" stroke="#8c959f" stroke-width="2"/>
+<text x="505.0" y="416.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Safety check</text>
+<text x="505.0" y="436.5" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">CODE</text>
+<text x="505.0" y="458.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">runs detection if skipped</text>
+<rect x="690" y="375" width="260" height="110" rx="10" fill="#e7f0fd" stroke="#257de0" stroke-width="2"/>
+<text x="820.0" y="416.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Advisor</text>
+<text x="820.0" y="436.5" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#257de0" text-anchor="middle">LLM AGENT</text>
+<text x="820.0" y="458.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">explains, suggests actions</text>
+<rect x="690" y="525" width="260" height="110" rx="10" fill="#e7f0fd" stroke="#257de0" stroke-width="2"/>
+<text x="820.0" y="566.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Assistant</text>
+<text x="820.0" y="586.5" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#257de0" text-anchor="middle">LLM AGENT</text>
+<text x="820.0" y="608.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">answers chat questions</text>
+<rect x="1050" y="375" width="220" height="260" rx="10" fill="#f3f4f6" stroke="#8c959f" stroke-width="2"/>
+<text x="1160.0" y="470.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Skeptic</text>
+<text x="1160.0" y="490.5" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">CODE</text>
+<text x="1160.0" y="512.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">checks citations,</text>
+<text x="1160.0" y="533.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">numbers, times and</text>
+<text x="1160.0" y="554.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">names in every claim</text>
+<rect x="1340" y="375" width="200" height="260" rx="10" fill="#f3f4f6" stroke="#8c959f" stroke-width="2"/>
+<text x="1440.0" y="460.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Dashboard</text>
+<text x="1440.0" y="480.0" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">CODE</text>
+<text x="1440.0" y="502.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">Streamlit</text>
+<text x="1440.0" y="523.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle"></text>
+<text x="1440.0" y="544.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">level, claims,</text>
+<text x="1440.0" y="565.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">evidence, charts</text>
+<path d="M320,430 L384,430" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M620,430 L684,430" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M950,415 L1044,415" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1050,450 L956,450" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)" stroke-dasharray="7 5"/>
+<text x="1000" y="472" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">bad claims,</text>
+<text x="1000" y="488" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="middle">once</text>
+<path d="M950,580 L1044,580" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1270,505 L1334,505" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="60" y="555" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="start">Analysis: Detective, then Advisor.</text>
+<text x="60" y="579" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="start">Chat: Assistant only.</text>
+<text x="60" y="603" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="start">No Gemini? The same tools run in a fixed order.</text>
+<path d="M1005,265 L1005,319" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M1395,265 L1395,319" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="30" y="715" width="1540" height="245" rx="14" fill="#fbfbfa" stroke="#d8dee4"/>
+<text x="50" y="745" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#57606a" text-anchor="start">3  Toolbox: 13 tools. Code calculates every number and sets Normal, Suspicious or Critical</text>
+<rect x="60" y="765" width="355" height="175" rx="10" fill="#f3f4f6" stroke="#8c959f" stroke-width="2"/>
+<text x="78" y="793" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Look</text>
+<text x="78" y="820" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">get_overview</text>
+<text x="78" y="844" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">get_top_messages</text>
+<text x="78" y="868" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">search_logs</text>
+<text x="78" y="892" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">get_lines_around</text>
+<rect x="435" y="765" width="355" height="175" rx="10" fill="#f3f4f6" stroke="#8c959f" stroke-width="2"/>
+<text x="453" y="793" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Detect</text>
+<text x="453" y="820" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">detect_anomalies</text>
+<text x="453" y="844" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">find_new_messages</text>
+<text x="453" y="868" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">find_stuck_operations</text>
+<text x="453" y="892" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">check_limit</text>
+<text x="453" y="916" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">get_metric_trend</text>
+<rect x="810" y="765" width="355" height="175" rx="10" fill="#f3f4f6" stroke="#8c959f" stroke-width="2"/>
+<text x="828" y="793" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Investigate</text>
+<text x="828" y="820" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">explain_anomaly</text>
+<text x="828" y="844" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">compare_components</text>
+<rect x="1185" y="765" width="355" height="175" rx="10" fill="#f3f4f6" stroke="#8c959f" stroke-width="2"/>
+<text x="1203" y="793" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#1f2328" text-anchor="start">Advise</text>
+<text x="1203" y="820" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">find_similar_incidents</text>
+<text x="1203" y="844" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start">suggest_actions</text>
+<path d="M500,661 L500,709" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#b)"/>
+<text x="516" y="691" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="start">agents call tools; every result is kept as evidence E1, E2, ...</text>
+<rect x="30" y="1015" width="1540" height="150" rx="14" fill="#fbfbfa" stroke="#d8dee4"/>
+<text x="50" y="1045" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#57606a" text-anchor="start">4  Prepared in advance</text>
+<rect x="60" y="1058" width="355" height="90" rx="10" fill="#e8f6ef" stroke="#2a9d6f" stroke-width="2"/>
+<text x="237.5" y="1098.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Random Forest + SHAP</text>
+<text x="237.5" y="1120.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">BGL, trained on days 1-90</text>
+<rect x="435" y="1058" width="355" height="90" rx="10" fill="#e8f6ef" stroke="#2a9d6f" stroke-width="2"/>
+<text x="612.5" y="1088.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Known messages</text>
+<text x="612.5" y="1110.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">537 BGL types,</text>
+<text x="612.5" y="1131.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">72 routine OpenStack messages</text>
+<rect x="810" y="1058" width="355" height="90" rx="10" fill="#e8f6ef" stroke="#2a9d6f" stroke-width="2"/>
+<text x="987.5" y="1098.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">ChromaDB</text>
+<text x="987.5" y="1120.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">696 past BGL incidents</text>
+<rect x="1185" y="1058" width="355" height="90" rx="10" fill="#e8f6ef" stroke="#2a9d6f" stroke-width="2"/>
+<text x="1362.5" y="1098.5" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328" text-anchor="middle">Action rules</text>
+<text x="1362.5" y="1120.5" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#57606a" text-anchor="middle">written by hand</text>
+<path d="M800,1015 L800,966" fill="none" stroke="#6e7781" stroke-width="2.5" marker-end="url(#a)"/></svg>

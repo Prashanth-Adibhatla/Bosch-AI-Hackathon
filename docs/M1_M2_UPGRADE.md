@@ -8,7 +8,7 @@
 - **F** = https://github.com/felix-xz/logpulse_openstack
 - **K** = https://github.com/karrthiknamasani-bot/LogPulse-Bosch-AI-Hackathon
 
-Our repo stays the base. Re-implement the ideas in our structure instead of copying files. Read `docs/IMPLEMENTATION.md` first if you don't know the code.
+Our repo stays the base. Re-implement the ideas in our structure instead of copying files. Read `CLAUDE.md` first if you don't know the code.
 
 ---
 
