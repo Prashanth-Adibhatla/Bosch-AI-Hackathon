@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from collections import OrderedDict
 from pathlib import Path
 from typing import Iterator, TypedDict
 
@@ -74,7 +75,7 @@ ENDS = {
 
 
 class State(TypedDict, total=False):
-    box: Toolbox
+    log: str                   # key of the log under analysis (see box_of); the Toolbox itself stays out of the state
     question: str | None
     said: str                  # everything the user wrote; limits must come from here
     earlier: list[dict]        # earlier questions and answers
@@ -92,10 +93,33 @@ class State(TypedDict, total=False):
     sent_back: int
 
 
+_LOGS: OrderedDict[str, Toolbox] = OrderedDict()    # the logs being analysed, newest last
+
+
+def register(box: Toolbox) -> str:
+    """Make a Toolbox reachable from the state by a short key. The state must stay plain data
+    (LangGraph Studio saves it as JSON), so it holds this key, not the Toolbox."""
+    key = f"log-{id(box)}"
+    _LOGS[key] = box
+    _LOGS.move_to_end(key)
+    while len(_LOGS) > 8:
+        _LOGS.popitem(last=False)
+    return key
+
+
+def box_of(s: State) -> Toolbox:
+    """The Toolbox of the state's log. A file path, as LangGraph Studio passes it, is read on first use."""
+    key = s["log"]
+    if key not in _LOGS:
+        path = Path(key)
+        _LOGS[key] = Toolbox(read(path.read_text(encoding="utf-8"), path.name))
+    return _LOGS[key]
+
+
 def tools_for(agent: str, s: State) -> list[str]:
     """Two tools fit one kind of log only, so for other logs they are not offered."""
     only = {"find_similar_incidents": "bgl", "find_stuck_operations": "openstack"}
-    return [t for t in AGENTS[agent]["tools"] if only.get(t, s["box"].log.kind) == s["box"].log.kind]
+    return [t for t in AGENTS[agent]["tools"] if only.get(t, box_of(s).log.kind) == box_of(s).log.kind]
 
 
 def declare(names: list[str]) -> list[dict]:
@@ -105,7 +129,7 @@ def declare(names: list[str]) -> list[dict]:
 
 def brief(s: State, agent: str) -> str:
     """The first message an agent gets. Without the file name, which can give the answer away."""
-    box = s["box"]
+    box = box_of(s)
     limits = [{k: v for k, v in x.items() if k != "rows"} for x in box.limits.values()]
     out = {"format": box.log.kind, "the_users_limits": limits or "none given"}
     out["evidence"] = box.evidence
@@ -139,7 +163,7 @@ def think(agent: str):
 
 def limit_is_the_users(value, s: State) -> bool:
     """The number must be one the user wrote; seconds/ms and share/percent may be converted."""
-    known = {float(t) for t in tokens(s.get("said") or "") if NUMBER.fullmatch(t)} | {x["limit"] for x in s["box"].limits.values()}
+    known = {float(t) for t in tokens(s.get("said") or "") if NUMBER.fullmatch(t)} | {x["limit"] for x in box_of(s).limits.values()}
     try:
         return any(abs(abs(float(value)) - k * f) < 1e-9 * max(1, k * f) for k in known for f in (1, 1000, 0.001, 100, 0.01))
     except (TypeError, ValueError):
@@ -163,10 +187,10 @@ def use_tool(s: State, agent: str, name: str, args: dict, why: str) -> dict:
     """Runs one tool, tells the dashboard, and returns what the LLM gets to see."""
     if name == "check_limit":
         try:
-            args = args | {"limit": in_metric_unit(args["limit"], s["box"]._metric(args["metric"], "any")[0], s.get("said") or "")}
+            args = args | {"limit": in_metric_unit(args["limit"], box_of(s)._metric(args["metric"], "any")[0], s.get("said") or "")}
         except (KeyError, ValueError, TypeError, AttributeError):
             pass                                              # the tool itself explains what is wrong
-    i, result = s["box"].run(name, args)
+    i, result = box_of(s).run(name, args)
     get_stream_writer()({"agent": agent, "tool": name, "args": args, "why": why, "evidence": i, "result": result})
     return {"evidence_id": i, "result": result}
 
@@ -209,7 +233,7 @@ def act(agent: str):
 
 def safety_check(s: State) -> dict:
     """Detection never depends on the LLM's choices: whatever it skipped runs here."""
-    box, ran = s["box"], {e["tool"] for e in s["box"].evidence.values()}
+    box, ran = box_of(s), {e["tool"] for e in box_of(s).evidence.values()}
     who, why = ("Fixed plan", "fixed plan without the LLM") if s.get("off") else ("Safety check", "always checked, the Detective had skipped it")
     for name in box.must_run:
         if name not in ran:
@@ -224,7 +248,7 @@ def safety_check(s: State) -> dict:
 
 
 def skeptic(s: State) -> dict:
-    box = s["box"]
+    box = box_of(s)
     if s.get("off") and not s.get("claims"):
         claims = plain_answer(s)
     else:
@@ -259,7 +283,7 @@ def limit_in(text: str, box: Toolbox) -> dict | None:
 
 def plain_answer(s: State) -> list[dict]:
     """Claims filled in by code from the tool results."""
-    box, out = s["box"], []
+    box, out = box_of(s), []
     add = lambda kind, text, i: out.append({"kind": kind, "text": text, "citations": [i]})
     asked = None
     if s.get("question"):
@@ -330,7 +354,7 @@ def build(chat: bool = False):
 def stream(box: Toolbox, question: str | None = None, earlier: list[dict] = (), use_llm: bool = True) -> Iterator[dict]:
     """Yields every step as it happens; the last item is {"final": ...}."""
     said = " ".join([question or "", *(t["question"] for t in earlier)])
-    state = {"box": box, "question": question, "said": said, "earlier": list(earlier), "use_llm": use_llm}
+    state = {"log": register(box), "question": question, "said": said, "earlier": list(earlier), "use_llm": use_llm}
     final: dict = {}
     if "get_overview" not in {e["tool"] for e in box.evidence.values()}:
         i, r = box.run("get_overview", {})

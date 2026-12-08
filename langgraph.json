@@ -1,0 +1,12 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "early_warning": "./src/logpulse/studio.py:early_warning",
+    "investigation": "./src/logpulse/studio.py:investigation",
+    "log_analysis": "./src/logpulse/studio.py:log_analysis",
+    "log_chat": "./src/logpulse/studio.py:log_chat",
+    "day1_batch": "./src/logpulse/studio.py:day1_batch"
+  },
+  "env": ".env",
+  "python_version": "3.13"
+}

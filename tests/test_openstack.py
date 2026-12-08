@@ -72,7 +72,7 @@ def test_a_machine_still_within_its_limit_at_the_end_is_not_stuck():
 def test_stuck_tool_is_only_for_openstack():
     b = box("".join(f"2026-12-08 10:0{i}:01 INFO [web] ok\n" for i in range(5)))
     assert "error" in call(b, "find_stuck_operations", {})
-    assert "find_stuck_operations" not in analyst.tools_for("Assistant", {"box": b}) and "find_stuck_operations" in analyst.tools_for("Detective", {"box": box(cloud())})
+    assert "find_stuck_operations" not in analyst.tools_for("Assistant", {"log": analyst.register(b)}) and "find_stuck_operations" in analyst.tools_for("Detective", {"log": analyst.register(box(cloud()))})
 
 
 # ---------- traffic ----------
@@ -208,7 +208,7 @@ def test_safety_check_runs_the_stuck_check(monkeypatch):
 
 def test_the_file_name_does_not_reach_the_llm():
     b = Toolbox(read(cloud(), "openstack_abnormal.log"))
-    assert all("abnormal" not in analyst.brief({"box": b, "question": "?"}, a) for a in analyst.AGENTS)
+    assert all("abnormal" not in analyst.brief({"log": analyst.register(b), "question": "?"}, a) for a in analyst.AGENTS)
 
 
 def test_skeptic_knows_machine_ids():

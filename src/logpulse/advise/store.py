@@ -7,14 +7,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from datetime import datetime, timezone
 
 from logpulse.parse.pipeline import PROCESSED, ROOT
 
-HISTORY = PROCESSED / "bgl_incident_history.json"
+DATA = os.environ.get("LOGPULSE_DATA", "bgl")    # bgl, or bgl_sample for the 2k demo
+HISTORY = PROCESSED / f"{DATA}_incident_history.json"
 DB = ROOT / "data" / "vectordb"
-NAME = "bgl_incidents"
+NAME = f"{DATA}_incidents"
 OUTCOMES = ("failing", "failure_soon", "none")
 
 

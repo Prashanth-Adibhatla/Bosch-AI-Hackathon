@@ -12,3 +12,4 @@ data/scores/
 data/vectordb/
 models/
 data/to_share/
+.langgraph_api/

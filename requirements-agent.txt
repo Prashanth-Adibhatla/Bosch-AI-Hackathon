@@ -1,4 +1,8 @@
-# System B: vector database and LLM agent. Install after requirements.txt.
-chromadb>=1.0
+# Agents, early warning and investigation. Install after requirements.txt.
 google-genai>=3.0
 python-dotenv>=1.0
+psycopg[binary]>=3.2        # PostgreSQL + pgvector (docker compose up -d)
+pgvector>=0.4
+onnxruntime>=1.18           # MiniLM embeddings, run locally
+tokenizers>=0.19
+chromadb>=1.0               # only to download the MiniLM model once; the old advise/store.py still uses it

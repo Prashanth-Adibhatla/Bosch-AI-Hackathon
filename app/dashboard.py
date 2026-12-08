@@ -302,35 +302,6 @@ def analysis(box: Toolbox, use_llm: bool, name: str):
             st.dataframe(part[["line_no", "ts", "component", "level", "message"]].head(200), hide_index=True, width="stretch")
 
 
-def chat(box: Toolbox, use_llm: bool):
-    st.caption("Give your own limit in plain words, or ask anything about this log. The Assistant picks the tools it needs.")
-    talk = st.session_state.setdefault("chat", [])
-    cpu = "cpu_percent" in set(box.log.metrics.metric)
-    ideas = ["My CPU will crash if it goes beyond 80%. Are there any early warnings in my log?" if cpu else "Did any virtual machine get stuck while starting?" if box.log.kind == "openstack" else "Warn me if there are more than 20 error lines at once. Any early warnings?",
-             "Which component had a problem first?", "What should I do next?"]
-    cols = st.columns(len(ideas))
-    asked = next((q for c, q in zip(cols, ideas) if c.button(q, width="stretch")), None)
-    for t in talk:
-        with st.chat_message("user"):
-            st.text(t["question"])
-        with st.chat_message("assistant"):
-            with st.expander(f"{sum('tool' in s for s in t['result']['steps'])} tool calls"):
-                for x in t["result"]["steps"]:
-                    show_step(x)
-            show_claims(box, t["result"])
-    q = st.chat_input("Ask about this log") or asked
-    if q:
-        with st.chat_message("user"):
-            st.text(q)
-        with st.chat_message("assistant"):
-            r = run_agents(box, use_llm, q, [{"question": t["question"], "answer": " ".join(c["text"] for c in t["result"]["claims"])} for t in talk])
-        talk.append({"question": q, "result": r})
-        st.rerun()
-    if box.limits:
-        st.subheader("Your limits")
-        show_limits(box, "chat")
-
-
 # ---------- about ----------
 @st.cache_data(show_spinner="Reading 4.7 million lines")
 def bgl_days() -> pd.DataFrame | None:
@@ -393,7 +364,7 @@ if not text.strip():
     st.info("Choose a log on the left.")
     st.stop()
 if st.session_state.get("text") != text:
-    for k in ("box", "result", "chat"):
+    for k in ("box", "result"):
         st.session_state.pop(k, None)
     try:
         with st.spinner("The Parser is reading the log"):
@@ -411,12 +382,11 @@ with st.sidebar:
     st.header("Settings")
     use_llm = st.toggle("Use Gemini", value=True, help="Sends tool results, including log lines, to Google. Off: the tools run in a fixed order.")
 
-page = st.segmented_control("Page", ["1 Explore the log", "2 Agent analysis", "3 Ask", "About"], default="1 Explore the log", label_visibility="collapsed") or "1 Explore the log"
+st.caption("Live early warnings and the chat with the investigation agents are in the pages on the left.")
+page = st.segmented_control("Page", ["1 Explore the log", "2 Agent analysis", "About"], default="1 Explore the log", label_visibility="collapsed") or "1 Explore the log"
 if page.startswith("1"):
     explore(box)
 elif page.startswith("2"):
     analysis(box, use_llm, name)
-elif page.startswith("3"):
-    chat(box, use_llm)
 else:
     about()

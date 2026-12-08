@@ -1,5 +1,7 @@
 # LogPulse: full implementation and handover
 
+**Newer:** `docs/ARCHITECTURE.md` describes the live early-warning system and the Milestone 3 investigation agents (8 Dec 2026). This file still describes the per-log agents.
+
 **For a new chat:** read this file first, then the code files it points to. It describes the code of 8 Dec 2026, after the OpenStack upgrade (`docs/M1_M2_UPGRADE.md`). Milestones 1 and 2 are done. The work left is Milestone 3 (correlate, predict, recommend) and the end-to-end demo, called Milestone 4 here.
 
 **Contents:** 1 Project · 2 Status · 3 Setup · 4 Datasets · 5 Data files · 6 How it works · 7 Code map · 8 Agents and tools · 9 Detection · 10 Results · 11 Rules · 12 Milestone 3 · 13 Milestone 4 · 14 How to add a tool · 15 Known limits

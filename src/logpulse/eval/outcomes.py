@@ -1,6 +1,7 @@
 """Incident history for the vector database: what each BGL alarm looked like, and what followed.
 
     python -m logpulse.eval.outcomes             # writes data/processed/bgl_incident_history.json
+    LOGPULSE_DATA=bgl_sample python -m logpulse.eval.outcomes   # the same for the 2k sample
 
 `incident` holds only the alarm's first window, i.e. what was known when it was raised.
 `outcome` comes from the labels and stands in for an operator's incident records. It may be used
@@ -9,6 +10,7 @@ only from `known_at` on (one hour later), so no alarm can look up its own or a l
 from __future__ import annotations
 
 import json
+import os
 
 import numpy as np
 import pandas as pd
@@ -20,7 +22,8 @@ from logpulse.features import windows
 from logpulse.parse.pipeline import PROCESSED
 
 HORIZON = pd.Timedelta(minutes=60)
-HISTORY = PROCESSED / "bgl_incident_history.json"
+DATA = os.environ.get("LOGPULSE_DATA", "bgl")    # bgl, or bgl_sample for the 2k demo
+HISTORY = PROCESSED / f"{DATA}_incident_history.json"
 
 
 def outcome(window_start: pd.Timestamp, signal: pd.Timestamp, episodes: pd.DataFrame) -> dict:
@@ -41,8 +44,8 @@ def first_windows(real: np.ndarray, gap_windows: int) -> np.ndarray:
 
 
 def main():
-    ev = pd.read_parquet(PROCESSED / "bgl_events.parquet", columns=list(dict.fromkeys(windows.COLUMNS + EVENT_COLUMNS)))
-    labels = pd.read_parquet(PROCESSED / "bgl_labels_EVAL_ONLY.parquet")
+    ev = pd.read_parquet(PROCESSED / f"{DATA}_events.parquet", columns=list(dict.fromkeys(windows.COLUMNS + EVENT_COLUMNS)))
+    labels = pd.read_parquet(PROCESSED / f"{DATA}_labels_EVAL_ONLY.parquet")
     episodes = failure_episodes(ev[["event_id", "ts", "node_group"]].merge(labels[labels.is_alert], on="event_id")[["ts", "node_group"]])
     win, cfg = windows.build(ev), Config()
     det = detect(win, cfg)
