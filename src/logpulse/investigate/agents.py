@@ -67,6 +67,9 @@ class Chat(TypedDict, total=False):
     claims: list[dict]
     dropped: list[dict]
     written_by: str
+    sent_back: bool              # the Skeptic already returned the answer once for rewriting
+    kept: list[dict]             # claims the Skeptic accepted in an earlier pass
+    retry: bool                  # the Skeptic wants the Answerer to rewrite the rejected claims
 
 
 def add(s: Chat, agent: str, tool: str, result: dict, why: str) -> dict:
@@ -150,31 +153,54 @@ def build(conn):
     def answerer(s: Chat) -> dict:
         if not s.get("use_llm", True):
             return {"claims": fixed_answer(s), "written_by": "fixed plan, no LLM"}
-        brief = json.dumps({"question": s["question"], "earlier_conversation": s.get("earlier", [])[-3:],
-                            "evidence": s["evidence"]}, default=str)
+        brief = {"question": s["question"], "earlier_conversation": s.get("earlier", [])[-3:], "evidence": s["evidence"]}
+        if s.get("sent_back"):
+            brief["already_accepted"] = s.get("kept", [])
+            brief["rejected_by_skeptic"] = s.get("dropped", [])
+            brief["instruction"] = "Rewrite only the rejected claims so each is backed by the evidence it cites, or leave them out."
+        brief = json.dumps(brief, default=str)
         try:
             r = llm.turn(SYSTEM, [{"user": brief}], [SUBMIT], ["submit_answer"])
             claims = [c for c in r["calls"][0]["args"].get("claims", []) if {"kind", "text", "citations"} <= set(c)]
             return {"claims": claims, "written_by": r["model"]}
         except llm.Unavailable as e:
+            if s.get("sent_back"):
+                return {"claims": []}       # the rewrite failed: keep what the Skeptic already accepted
             return {"claims": fixed_answer(s), "written_by": f"fixed plan ({e})"}
 
     def skeptic(s: Chat) -> dict:
         names = {w["component"] for w in store.run_warnings(conn, s["run_id"])} if s.get("run_id") else set()
         kept, dropped = verify(s["claims"], s["evidence"], names)
-        s["steps"].append({"agent": "Skeptic", "note": f"{len(kept)} of {len(s['claims'])} claims are backed by the cited evidence"})
-        return {"claims": kept, "dropped": dropped, "steps": s["steps"]}
+        kept = s.get("kept", []) + kept
+        s["steps"].append({"agent": "Skeptic", "note": f"{len(kept)} claims are backed by the cited evidence, {len(dropped)} are not"})
+        retry = bool(dropped) and not s.get("sent_back") and not s.get("written_by", "").startswith("fixed")
+        if retry:
+            s["steps"].append({"agent": "Skeptic", "note": "sent the unbacked claims back to the Answerer once"})
+        return {"claims": kept, "kept": kept, "dropped": dropped, "steps": s["steps"], "retry": retry,
+                "sent_back": s.get("sent_back", False) or retry}
+
+    # Routing: each agent runs only when it has something to work on.
+    def after_retriever(s: Chat) -> str:
+        if s.get("focus"):
+            return "correlator"                     # a live warning is in focus: correlate it with the past
+        return after_correlator(s)
+
+    def after_correlator(s: Chat) -> str:
+        return "web_researcher" if s.get("use_web", True) and s.get("messages") else "answerer"
+
+    def after_skeptic(s: Chat) -> str:
+        return "answerer" if s.get("retry") else END     # one rewrite at most, then finish
 
     g = StateGraph(Chat)
     for name, node in [("retriever", retriever), ("correlator", correlator), ("web_researcher", web_researcher),
                        ("answerer", answerer), ("skeptic", skeptic)]:
         g.add_node(name, node)
     g.add_edge(START, "retriever")
-    g.add_edge("retriever", "correlator")
-    g.add_edge("correlator", "web_researcher")
+    g.add_conditional_edges("retriever", after_retriever, ["correlator", "web_researcher", "answerer"])
+    g.add_conditional_edges("correlator", after_correlator, ["web_researcher", "answerer"])
     g.add_edge("web_researcher", "answerer")
     g.add_edge("answerer", "skeptic")
-    g.add_edge("skeptic", END)
+    g.add_conditional_edges("skeptic", after_skeptic, ["answerer", END])
     return g.compile()
 
 

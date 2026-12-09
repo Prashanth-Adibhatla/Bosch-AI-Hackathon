@@ -16,6 +16,7 @@ explain warnings on request; they never raise them.
 from __future__ import annotations
 
 from collections import Counter
+from datetime import datetime
 from typing import TypedDict
 
 import pandas as pd
@@ -33,7 +34,7 @@ RANK = {"High": 0, "Medium": 1, "Low": 2}
 
 class Tick(TypedDict, total=False):
     """Plain data only, so LangGraph Studio can save it. The lines and feature rows live in the Monitor."""
-    window_start: pd.Timestamp  # start of the window that just closed
+    window_start: datetime      # start of the window that just closed (a pd.Timestamp, typed as its base class for Studio)
     lines: int                  # log lines in that window
     candidates: list[dict]      # rows at or above the watch threshold, with chains
     assessed: list[dict]        # candidates with risk

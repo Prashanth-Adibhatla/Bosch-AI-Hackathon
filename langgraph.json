@@ -1,6 +1,7 @@
 {
   "dependencies": ["."],
   "graphs": {
+    "full_workflow": "./src/logpulse/studio.py:full_workflow",
     "early_warning": "./src/logpulse/studio.py:early_warning",
     "investigation": "./src/logpulse/studio.py:investigation",
     "log_analysis": "./src/logpulse/studio.py:log_analysis",

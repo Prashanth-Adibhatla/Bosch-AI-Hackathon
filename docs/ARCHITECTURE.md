@@ -32,7 +32,13 @@ flowchart LR
     C <--> S
     PU --> W
     subgraph Chat["Milestone 3: investigation, one graph run per question"]
-        RE[Retriever] --> CR[Correlator] --> WR[Web Researcher] --> AN[Answerer, Gemini] --> SK[Skeptic]
+        RE[Retriever] -.warning in focus.-> CR[Correlator]
+        RE -.web on.-> WR
+        RE -.otherwise.-> AN
+        CR -.web on.-> WR[Web Researcher]
+        CR -.otherwise.-> AN
+        WR --> AN[Answerer, Gemini] --> SK[Skeptic]
+        SK -.unbacked claims, once.-> AN
     end
     KN <--> RE
     KN <--> CR
@@ -81,14 +87,23 @@ docker compose up -d              # PostgreSQL + pgvector on port 55432
 ```
 
 ### LangGraph Studio
-All five graphs can be run and inspected step by step in LangGraph Studio:
+All six graphs can be run and inspected step by step in LangGraph Studio:
 
 ```powershell
 .venv\Scripts\langgraph dev      # opens https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
 ```
 
 `langgraph.json` lists the graphs; `src/logpulse/studio.py` builds them and documents an example input for
-each (`early_warning`, `investigation`, `log_analysis`, `log_chat`, `day1_batch`). Every graph's state is
+each (`full_workflow`, `early_warning`, `investigation`, `log_analysis`, `log_chat`, `day1_batch`).
+
+`full_workflow` is the whole Milestone 3 system in one graph, with the two graphs as expandable subgraphs:
+`early_warning` (one 5-minute window) → if any Medium/High warning, `pick_warning` (the riskiest one, as the
+dashboard's Investigate button does) → `investigation` → end. Example input:
+`{"window_start": "2005-09-21T01:15:00Z", "use_web": false}`.
+
+The investigation graph routes on its state: the Correlator runs only when a live warning is in focus, the
+Web Researcher only when web search is on and there are messages to search for, and the Skeptic sends the
+claims it rejects back to the Answerer once for a rewrite (`retry`, `sent_back`, `kept`). Every graph's state is
 plain data, so Studio can save and show it: the per-log graphs keep their `Toolbox` in a registry and the
 state holds its key (`analyst.box_of`), and the early-warning `Monitor` holds the lines and feature rows.
 Warnings raised from Studio go to the run `studio`, visible on the dashboard. `day1_batch` needs the raw
@@ -124,7 +139,7 @@ makes them from the raw log. Port 55432 is used because a local PostgreSQL often
 |---|---|
 | `knowledge.py` | Embeds the 537 message types and 242 past incident summaries into pgvector; search |
 | `web.py` | Gemini with built-in Google Search; sends only cleaned message text; caches answers |
-| `agents.py` | The chat LangGraph: Retriever → Correlator → Web Researcher → Answerer → Skeptic |
+| `agents.py` | The chat LangGraph: Retriever → (Correlator) → (Web Researcher) → Answerer ⇄ Skeptic |
 
 ### Dashboard: `app/`
 
